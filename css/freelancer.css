@@ -1,0 +1,972 @@
+@charset "UTF-8";
+/**
+ * @brief Freelancer, a theme for Dotclear 2
+ *
+ * @package Dotclear
+ * @subpackage Themes
+ *
+ * @author Start Bootstrap and Philippe aka amalgame
+ *
+ * @copyright Philippe Hénaff philippe@dissitou.org
+ * @copyright GPL-2.0
+ * @Copyright (c) 2015 - Start Bootstrap
+ * @copyright Apache License v2.0
+ */
+
+
+/* ------------------------------------------------------------
+	1. HTML
+------------------------------------------------------------- */
+body {
+  font-family: 'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+p {
+  margin: 0.5em 0;
+  font-size: 1.2em;
+  line-height: 1.5;
+}
+
+a,
+a:hover,
+a:focus,
+a:active,
+a.active {
+  color: #18BC9C;
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+hr.star-light,
+hr.star-primary {
+  padding: 0;
+  border: none;
+  border-top: solid 5px;
+  text-align: center;
+  max-width: 20em;
+  margin: 2em auto 4em;
+}
+
+hr.star-light:after,
+hr.star-primary:after {
+  content: "\f005";
+  font-family: FontAwesome;
+  display: inline-block;
+  position: relative;
+  top: -0.8em;
+  font-size: 2em;
+  padding: 0 0.25em;
+}
+
+hr.star-light {
+  border-color: white;
+}
+
+hr.star-light:after {
+  background-color: #18BC9C;
+  color: white;
+}
+
+hr.star-primary {
+  border-color: #2C3E50;
+}
+
+hr.star-primary:after {
+  background-color: white;
+  color: #2C3E50;
+}
+
+.img-centered {
+  margin: 0 auto;
+}
+
+/* ------------------------------------------------------------
+	2. SIMPLE MENU
+------------------------------------------------------------- */
+
+.navbar-custom {
+  background: #2C3E50;
+  font-family: "Montserrat", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-transform: uppercase;
+  font-weight: 700;
+  border: none;
+}
+
+.navbar-custom a:focus {
+  outline: none;
+}
+
+.navbar-custom .navbar-brand {
+  color: white;
+}
+
+.navbar-custom .navbar-brand:hover,
+.navbar-custom .navbar-brand:focus,
+.navbar-custom .navbar-brand:active,
+.navbar-custom .navbar-brand.active {
+  color: white;
+}
+
+.navbar-custom .navbar-nav {
+  letter-spacing: 1px;
+}
+
+.navbar-custom .navbar-nav li a {
+  color: white;
+}
+
+.navbar-custom .navbar-nav li a:hover {
+  color: #18BC9C;
+  outline: none;
+}
+
+.navbar-custom .navbar-nav li a:focus,
+.navbar-custom .navbar-nav li a:active {
+  color: white;
+}
+
+.navbar-custom .navbar-nav li.active a {
+  color: white;
+  background: #18BC9C;
+}
+
+.navbar-custom .navbar-nav li.active a:hover,
+.navbar-custom .navbar-nav li.active a:focus,
+.navbar-custom .navbar-nav li.active a:active {
+  color: white;
+  background: #18BC9C;
+}
+
+.navbar-custom .navbar-toggle {
+  color: white;
+  text-transform: uppercase;
+  font-size: 10px;
+  border-color: white;
+}
+
+.navbar-custom .navbar-toggle:hover,
+.navbar-custom .navbar-toggle:focus {
+  background-color: #18BC9C;
+  color: white;
+  border-color: #18BC9C;
+}
+
+@media (min-width: 768px) {
+  .navbar-custom {
+    padding: 25px 0;
+    -webkit-transition: padding 0.3s;
+    -moz-transition: padding 0.3s;
+    transition: padding 0.3s;
+  }
+
+  .navbar-custom .navbar-brand {
+    font-size: 2em;
+    -webkit-transition: all 0.3s;
+    -moz-transition: all 0.3s;
+    transition: all 0.3s;
+  }
+
+  .navbar-custom.affix {
+    padding: 10px 0;
+  }
+
+  .navbar-custom.affix .navbar-brand {
+    font-size: 1.5em;
+  }
+}
+
+#prelude {
+  position: absolute;
+  margin: 0;
+  padding: 0 0 0 4px;
+  top: 0;
+  left: 3px;
+  color: #fff;
+  list-style-type: none;
+}
+
+#prelude li {
+  display: inline;
+  text-transform: none !important;
+}
+
+#prelude a,
+#prelude a:hover,
+#prelude a:visited {
+  position: absolute;
+  left: 0;
+  top: -500px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  background-image: none !important;
+}
+
+#prelude a:active,
+#prelude a:focus {
+  position: static;
+  width: auto;
+  height: auto;
+}
+
+/* ------------------------------------------------------------
+	3. HEADER
+------------------------------------------------------------- */
+
+header {
+  text-align: center;
+  background: #18BC9C;
+  color: white;
+}
+
+header .container {
+  padding: .5em;
+}
+
+header img {
+  display: block;
+  margin: 0 auto 20px;
+}
+
+header .container {
+  padding-top: 200px;
+  padding-bottom: 100px;
+}
+
+.intro {
+  display: table;
+  width: 100%;
+  padding: 0;
+  text-align: center;
+  color: #fff;
+  border-bottom: 1px solid #555
+}
+
+.intro h3 {
+  margin-bottom: 2em;
+}
+
+.intro ul,
+.intro li {
+  list-style-type: none;
+  font-size: 1em;
+  margin: 0;
+  padding: 0
+}
+
+.intro ul.subcategories {
+  list-style-type: none;
+  font-size: 1.5em;
+  margin: 0;
+  padding: 0
+}
+
+.intro ul.subcategories li {
+  display: inline;
+  margin: 0;
+  padding: 0
+}
+
+.intro a {
+  color: #fff
+}
+
+.intro .intro-body {
+  display: table-cell;
+  vertical-align: middle;
+}
+
+.intro .intro-footer {
+  margin-top: 2em
+}
+
+.intro .intro-body .brand-heading {
+  font-size: 3.2em;
+}
+
+.intro .intro-body .intro-text {
+  font-size: 1.75em;
+}
+
+/* ------------------------------------------------------------
+	4. CONTENT
+------------------------------------------------------------- */
+section {
+  padding: 100px 0;
+}
+
+section h2 {
+  margin: 0;
+  font-size: 3em;
+}
+
+section.success {
+  background: #18BC9C;
+  color: white;
+}
+
+@media (max-width: 767px) {
+  section {
+    padding: 75px 0;
+  }
+
+  section.first {
+    padding-top: 75px;
+  }
+}
+
+#content {
+  width: 100%;
+  padding: 2em 10% 6em;
+  font-weight: normal
+}
+
+@media(max-width:767px) {
+  #content {
+    padding: 0 1em;
+  }
+
+  p.field,
+  p.field textarea {
+    width: 100%
+  }
+
+  p.field textarea {
+    border: 1px solid #ccc
+  }
+
+  .blog-section {
+    width: 100%;
+    height: 100%;
+    padding: 2em 0;
+    color: #fff;
+    background: #18BC9C
+  }
+
+  .blog-section a {
+    color: #fff;
+  }
+}
+
+.post {
+  position: relative;
+  padding: 0;
+  text-align: left;
+  margin: 3em 0
+}
+
+.day-date {
+  display: none;
+}
+
+.post-title {
+  margin: .5em 0;
+  line-height: 1.17;
+  font-size: 2.8em;
+  text-align: center
+}
+
+@media (max-width: 320px) {
+  .post-title {
+    font-size: 1.8em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.post-title a {
+  text-decoration: none;
+  color: #2C3E50
+}
+
+.post h3,
+.post h4,
+.post h5,
+.post h6 {
+  font-weight: normal;
+  font-variant: small-caps;
+  margin: 1.5em 0 0.5em;
+}
+
+.post-infos {
+  margin-bottom: 8em;
+  padding: 0;
+  font-size: 0.875em;
+  display: table;
+  width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555
+}
+
+.post-infos a {
+  color: #555
+}
+
+.dc-post .post-infos {
+  margin-bottom: 2em
+}
+
+.post-infos span {
+  white-space: nowrap
+}
+
+.post-content img,
+.post-excerpt img {
+  border: 1px solid #ccc;
+  max-width: 96%;
+  padding: 2px;
+}
+
+@media(min-width:768px) {
+
+  .post-content img,
+  .post-excerpt img {
+    max-width: 100%;
+  }
+}
+
+img.smiley {
+  border: none;
+  padding: 0;
+}
+
+.permalink a {
+  padding-left: 20px;
+}
+
+.post-content,
+.post-excerpt {
+  font-size: 1.2em
+}
+
+.post-content p,
+.post-excerpt p {
+  font-size: 1em
+}
+
+.post-content ul,
+.post-content ol {
+  font-size: 1.2em;
+}
+
+.post-content ul {
+  list-style-type: circle
+}
+
+.post-content ul,
+.post-content ol {
+  margin: .5em 0;
+  font-size: inherit;
+}
+
+.post-content li {
+  margin: .5em 0;
+  font-size: inherit;
+  list-style-type: inherit
+}
+
+.footnotes {
+  font-size: .875em;
+}
+
+.footnotes h4 {
+  font-variant: normal;
+  font-weight: bold;
+}
+
+.read-it {
+  margin: 0 0 1em;
+  font-size: 1.5em
+}
+
+.post-info-co {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  font-size: 1.2em;
+  font-style: italic;
+  padding-right: .5em;
+  max-width: 80%;
+}
+
+.post-info-co a {
+  text-decoration: none;
+  padding-right: 1em;
+  padding-left: 20px;
+}
+
+.dc-tags .tag0,
+.tags .tag0 {
+  font-size: 85%;
+}
+
+.dc-tags .tag10,
+.tags .tag10 {
+  font-size: 90%;
+}
+
+.dc-tags .tag20,
+.tags .tag20 {
+  font-size: 95%;
+}
+
+.dc-tags .tag30,
+.tags .tag30 {
+  font-size: 100%;
+}
+
+.dc-tags .tag40,
+.tags .tag40 {
+  font-size: 105%;
+}
+
+.dc-tags .tag50,
+.tags .tag50 {
+  font-size: 110%;
+}
+
+.dc-tags .tag60,
+.tags .tag60 {
+  font-size: 115%;
+}
+
+.dc-tags .tag70,
+.tags .tag70 {
+  font-size: 120%;
+}
+
+.dc-tags .tag80,
+.tags .tag80 {
+  font-size: 125%;
+}
+
+.dc-tags .tag90,
+.tags .tag90 {
+  font-size: 130%;
+}
+
+.dc-tags .tag100,
+.tags .tag100 {
+  font-size: 135%;
+}
+
+#attachments {
+  margin: 3em 0;
+}
+
+#attachments ul,
+#attachments li {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  font-size: 1.2em
+}
+
+#comments,
+#ping-url,
+#comment-form,
+#comments-feed {
+  color: #333;
+  clear: both;
+}
+
+#comment-form,
+#ping-url {
+  padding: 1em;
+  margin-top: 1em;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+#pr {
+  padding: 1em;
+  border: 1px dashed #ddd;
+  margin-bottom: 1em;
+}
+
+#comments h3,
+#ping-url h3,
+#pr h3,
+#comment-form h3 {
+  margin-top: 2em;
+  color: #666;
+}
+
+#comment-form h3,
+#ping-url h3 {
+  margin-top: 0;
+}
+
+#comments>ul {
+  margin-left: .2em;
+  padding-left: 0;
+  list-style-type: none;
+}
+
+.comment,
+.ping {
+  clear: left;
+  margin-left: 0;
+  border-top: 1px solid #bbb;
+}
+
+.comment-info {
+  padding-bottom: .2em;
+  line-height: 1.25;
+  color: #555;
+}
+
+#comments .me {
+  color: #333;
+}
+
+#comments {
+  font-size: 1em;
+  color: #999;
+}
+
+#comments dl {
+  font-size: 1.2em;
+  margin: 3em 1em
+}
+
+#comments dd {
+  margin-left: 1.2em;
+  color: #555;
+  font-size: 0.875em;
+}
+
+/* ------------------------------------------------------------
+	5. BUTTONS
+------------------------------------------------------------- */
+
+.btn {
+  border-radius: 0;
+  text-transform: uppercase;
+  font-family: Montserrat, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 400;
+  -webkit-transition: all .3s ease-in-out;
+  -moz-transition: all .3s ease-in-out;
+  transition: all .3s ease-in-out;
+}
+
+.btn-default {
+  border: 1px solid #ccc;
+  color: #ccc;
+  background-color: transparent;
+}
+
+.btn-default:hover,
+.btn-default:focus {
+  border: 1px solid #ccc;
+  outline: 0;
+  color: #000;
+  background-color: #ccc;
+}
+
+
+
+/* ------------------------------------------------------------
+	6. FORMS
+------------------------------------------------------------- */
+
+#post-comments,
+#pings,
+#attachments,
+#pr {
+  padding-top: 3em;
+}
+
+.field {
+  margin-bottom: 1em;
+}
+
+.field label {
+  display: block;
+  font-size: .875em;
+  color: #666;
+  text-indent: 6px;
+}
+
+.field input,
+.field textarea {
+  display: block;
+  font-size: 100%;
+  border: 1px solid #ccc !important;
+  padding: 4px;
+  background: #fff;
+  border-radius: 3px;
+}
+
+.field textarea {
+  padding: .5em 1em;
+}
+
+.field input:focus,
+.field textarea:focus {
+  background: #fff;
+}
+
+#c_content {
+  width: 95%;
+  padding: 4px;
+}
+
+.form-help {
+  margin-top: 0;
+  font-style: italic;
+}
+
+#comments-feed {
+  margin-top: 2em;
+}
+
+#search p {
+  background: #fff;
+  text-align: right;
+  border: 1px solid #ddd;
+  vertical-align: middle;
+  padding: 0;
+  width: 78%;
+}
+
+#search input {
+  margin: 0;
+  border: none;
+  background: transparent;
+  height: auto;
+  line-height: 2em;
+}
+
+#q {
+  float: left;
+  width: 78%;
+  font-size: 100%;
+  padding-left: 2px;
+  color: #000
+}
+
+#q:focus {
+  background: #fcfcf9;
+}
+
+#search .submit {
+  background: #706F6F;
+  color: #fff;
+  vertical-align: top;
+  width: 20%;
+  font-variant: small-caps;
+  height: 2em;
+}
+
+#search .submit:hover,
+#search .submit:focus {
+  background: #333;
+}
+
+/* ------------------------------------------------------------
+	7. MENUBAR
+------------------------------------------------------------- */
+
+#menubar {
+  padding: 2em 0;
+  font-size: 1.2em
+}
+
+.blog-section {
+  width: 100%;
+  height: 100%;
+  padding: 2em 0;
+  color: #fff;
+  background: #2C3E50
+}
+
+.blog-section a {
+  color: #ddd
+}
+
+.blog-section a:hover {
+  color: #fff
+}
+
+.blog-section h2 {
+  font-size: 1.5em;
+  margin-bottom: 0.5em
+}
+
+#blognav,
+#blogextra,
+#blogcustom {
+  text-align: left;
+  margin-top: 3em
+}
+
+#blognav>div,
+#blogextra>div,
+#blogcustom>div {
+  margin-bottom: 3em
+}
+
+@media(min-width:767px) {
+  .content-section {
+    padding-top: 250px;
+  }
+
+  #blognav,
+  #blogextra,
+  #blogcustom {
+    margin-top: 5em
+  }
+}
+
+/* ------------------------------------------------------------
+	8. FOOTER
+------------------------------------------------------------- */
+
+footer {
+  padding: 0 0 2em
+}
+
+footer p {
+  margin: 0;
+}
+
+footer {
+  color: #233140;
+  background: white
+}
+
+footer h3 {
+  margin-bottom: 30px;
+}
+
+.btn-outline {
+  color: white;
+  font-size: 20px;
+  border: solid 2px white;
+  background: transparent;
+  transition: all 0.3s ease-in-out;
+  margin-top: 15px;
+}
+
+.btn-outline:hover,
+.btn-outline:focus,
+.btn-outline:active,
+.btn-outline.active {
+  color: #18BC9C;
+  background: white;
+  border: solid 2px white;
+}
+
+.btn-primary {
+  color: white;
+  background-color: #2C3E50;
+  border-color: #2C3E50;
+  font-weight: 700;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active,
+.btn-primary.active,
+.open .dropdown-toggle.btn-primary {
+  color: white;
+  background-color: #1a242f;
+  border-color: #161f29;
+}
+
+.btn-primary:active,
+.btn-primary.active,
+.open .dropdown-toggle.btn-primary {
+  background-image: none;
+}
+
+.btn-primary.disabled,
+.btn-primary[disabled],
+fieldset[disabled] .btn-primary,
+.btn-primary.disabled:hover,
+.btn-primary[disabled]:hover,
+fieldset[disabled] .btn-primary:hover,
+.btn-primary.disabled:focus,
+.btn-primary[disabled]:focus,
+fieldset[disabled] .btn-primary:focus,
+.btn-primary.disabled:active,
+.btn-primary[disabled]:active,
+fieldset[disabled] .btn-primary:active,
+.btn-primary.disabled.active,
+.btn-primary[disabled].active,
+fieldset[disabled] .btn-primary.active {
+  background-color: #2C3E50;
+  border-color: #2C3E50;
+}
+
+.btn-primary .badge {
+  color: #2C3E50;
+  background-color: white;
+}
+
+.btn-success {
+  color: white;
+  background-color: #18BC9C;
+  border-color: #18BC9C;
+  font-weight: 700;
+}
+
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success.active,
+.open .dropdown-toggle.btn-success {
+  color: white;
+  background-color: #128f76;
+  border-color: #11866f;
+}
+
+.btn-success:active,
+.btn-success.active,
+.open .dropdown-toggle.btn-success {
+  background-image: none;
+}
+
+.btn-success.disabled,
+.btn-success[disabled],
+fieldset[disabled] .btn-success,
+.btn-success.disabled:hover,
+.btn-success[disabled]:hover,
+fieldset[disabled] .btn-success:hover,
+.btn-success.disabled:focus,
+.btn-success[disabled]:focus,
+fieldset[disabled] .btn-success:focus,
+.btn-success.disabled:active,
+.btn-success[disabled]:active,
+fieldset[disabled] .btn-success:active,
+.btn-success.disabled.active,
+.btn-success[disabled].active,
+fieldset[disabled] .btn-success.active {
+  background-color: #18BC9C;
+  border-color: #18BC9C;
+}
+
+.btn-success .badge {
+  color: #18BC9C;
+  background-color: white;
+}
+
+.btn:focus,
+.btn:active,
+.btn.active {
+  outline: none;
+}
