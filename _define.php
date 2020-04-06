@@ -19,7 +19,7 @@ $this->registerModule(
     "Freelancer",                           		// Name
     "Freelancer Bootstrap theme for Dotclear",  	// Description
     "Start Bootstrap and Philippe aka amalgame",    // Author
-    '0.4',                                     		// Version
+    '0.5',                                     		// Version
     [                                          		// Properties
         'requires'          => [['core', '2.16']], 	// Dependencies
         'standalone_config' => true,
