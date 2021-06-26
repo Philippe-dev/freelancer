@@ -35,10 +35,6 @@ if (!isset($s['freelancer_user_image']) || empty($s['freelancer_user_image'])) {
     $s['freelancer_user_image'] = $freelancer_default_image_url;
 }
 
-if (!isset($s['main_color'])) {
-    $s['main_color'] = '#bd5d38';
-}
-
 // Load contextual help
 if (file_exists(dirname(__FILE__) . '/locales/' . $_lang . '/resources.php')) {
     require dirname(__FILE__) . '/locales/' . $_lang . '/resources.php';
