@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 	<meta name="ROBOTS" content="{{tpl:BlogMetaRobots}}" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="author" content="{{tpl:BlogEditor encode_html="1"}}" />
@@ -18,32 +18,33 @@
 	{{tpl:include src="_head.html"}}
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top" class="dc-tags">
+<body id="page-top" class="dc-tags">
 
 	{{tpl:include src="_top.html"}}
-	
-    <!-- Intro Header -->
-    <header class="intro">		
-		<div class="intro-body">
-            <div class="container">
-                <div class="row">                    
-					<div class="col-md-8 col-md-offset-2">
-                        <h1 class="brand-heading">{{tpl:lang Tags}}</h1>
-						<hr class="star-light">				
-                    </div>					
-                </div>
-            </div>
-        </div>
-		
-    </header>
+
+	<!-- Intro Header -->
+	<header class="masthead bg-primary text-white text-center">
+		<div class="container d-flex align-items-center flex-column">
+			<!-- Masthead Avatar Image-->
+			<img class="masthead-avatar mb-5" src="{{tpl:BlogThemeURL}}/img/home.png" alt="" />
+			<!-- Masthead Heading-->
+			<h1 class="masthead-heading text-uppercase mb-0">{{tpl:lang Tags}}</h1>
+			<!-- Icon Divider-->
+			<div class="divider-custom divider-light">
+				<div class="divider-custom-line"></div>
+				<div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+				<div class="divider-custom-line"></div>
+			</div>
+		</div>
+	</header>
 
     <!-- Content Section -->
-    <section id="content" class="container content-section text-center" role="main">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
+	<section id="content" class="container px-4 px-lg-5 content-section text-center" role="main">
+		<div class="row gx-4 gx-lg-5 justify-content-center">
+			<div class="col-lg-10">
+				<h2 class="sr-only sr-only-focusable">{{tpl:lang Tags list}}</h2>
 				<article class="post">
 					<h2 class="post-title">{{tpl:lang All tags}}</h2>
-					<hr class="star-primary">
 					<div class="post-content">
 						<ul class="tags">
 							<tpl:Tags>

@@ -1,24 +1,19 @@
 <!-- Navigation -->
-<nav class="navbar navbar-custom navbar-fixed-top">
+<nav class="navbar navbar-expand-lg bg-secondary text-uppercase fixed-top" id="mainNav">
 	<div class="container">
-		
 		<ul id="prelude">
 			<li><a href="#content">{{tpl:lang To content}}</a></li>
 			<li><a href="#menubar">{{tpl:lang To menu}}</a></li>
 			<li><a href="#search">{{tpl:lang To search}}</a></li>
 		</ul>
-		
-		<div class="navbar-header">
-			<button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-main-collapse">
-				<i class="fa fa-bars"></i>
-			</button>
-			<a class="navbar-brand" href="{{tpl:BlogURL}}">{{tpl:BlogName encode_html="1"}}</a>
+		<a class="navbar-brand" href="{{tpl:BlogURL}}">{{tpl:BlogName encode_html="1"}}</a>
+		<button class="navbar-toggler text-uppercase font-weight-bold bg-primary text-white rounded" type="button" data-bs-toggle="collapse" data-bs-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
+			
+			<i class="fas fa-bars"></i>
+		</button>
+		<div class="collapse navbar-collapse" id="navbarResponsive">
+			{{tpl:FreelancerSimpleMenu class="navbar-nav ms-auto" description="title"}}
 		</div>
-		
-		<div class="collapse navbar-collapse navbar-right navbar-main-collapse">
-		{{tpl:SimpleMenu class="nav navbar-nav" description="title"}}
-		</div>
-		
 	</div>
 </nav>
 

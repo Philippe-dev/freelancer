@@ -4,7 +4,7 @@
 <head>
 
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
 	<meta name="ROBOTS" content="{{tpl:BlogMetaRobots robots="NOINDEX,NOARCHIVE"}}" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="author" content="{{tpl:BlogEditor encode_html="1"}}" />
@@ -18,31 +18,33 @@
 	{{tpl:include src="_head.html"}}
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top" class="dc-404">
+<body id="page-top" class="dc-404">
 
 	{{tpl:include src="_top.html"}}
 	
     <!-- Intro Header -->
-        <header class="intro">		
-		<div class="intro-body">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <h1 class="brand-heading">{{tpl:lang Document not found}}</h1>
-						<hr class="star-light">
-                        <div class="intro-text"><p>{{tpl:lang The document you are looking for does not exist.}}</p>
-                    </div>
-					
-                </div>
-            </div>
-        </div>
-		
-    </header>
+	<header class="masthead bg-primary text-white text-center">
+		<div class="container d-flex align-items-center flex-column">
+			<!-- Masthead Avatar Image-->
+			<img class="masthead-avatar mb-5" src="{{tpl:BlogThemeURL}}/img/home.png" alt="" />
+			<!-- Masthead Heading-->
+			<h1 class="masthead-heading text-uppercase mb-0">{{tpl:lang Document not found}}</h1>
+			<!-- Icon Divider-->
+			<div class="divider-custom divider-light">
+				<div class="divider-custom-line"></div>
+				<div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+				<div class="divider-custom-line"></div>
+			</div>
+			<!-- Masthead Subheading-->
+			<p class="masthead-subheading font-weight-light mb-0">{{tpl:lang The document you are looking for does not exist.}}</p>
+		</div>
+	</header>
 
     <!-- Content Section -->
-    <section id="content" class="container content-section text-center" role="main">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
+    <section id="content" class="container px-4 px-lg-5 content-section text-center" role="main">
+		<div class="row gx-4 gx-lg-5 justify-content-center">
+			<div class="col-lg-10">
+				<h2 class="sr-only sr-only-focusable">{{tpl:lang Error page}}</h2>
 				<div class="post">
 					<h2 class="post-title">{{tpl:lang Suggestions:}}</h2>
 					<div class="post-content">
@@ -53,6 +55,8 @@
 						</ul>
 					</div>
 				</div>
+				<p><a href="#page-top" class="btn btn-circle page-scroll up"><i
+					class="fa fa-angle-double-up animated"></i></a></p>
             </div>
         </div>
     </section>

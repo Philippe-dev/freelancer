@@ -3,12 +3,12 @@
 
 <head>
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="ROBOTS" content="{{tpl:BlogMetaRobots robots="NOINDEX,NOARCHIVE"}}" />
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<meta name="ROBOTS" content="{{tpl:BlogMetaRobots robots=" NOINDEX,NOARCHIVE"}}" />
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="author" content="{{tpl:BlogEditor encode_html="1"}}" />
-	
+	<meta name="author" content="{{tpl:BlogEditor encode_html=" 1"}}" />
+
 	<title>{{tpl:ContactMePageTitle encode_html="1"}} - {{tpl:BlogName encode_html="1"}}</title>
 	<meta name="description" content="{{tpl:ContactMeFormCaption}}" />
 	<link rel="contents" title="{{tpl:lang Archives}}" href="{{tpl:BlogArchiveURL}}" />
@@ -16,85 +16,88 @@
 	{{tpl:include src="_head.html"}}
 </head>
 
-<body id="page-top" data-spy="scroll" data-target=".navbar-fixed-top" class="dc-contactme">
+<body id="page-top" class="dc-contactme">
 
 	{{tpl:include src="_top.html"}}
-	
-    <!-- Intro Header -->
-    <header class="intro">		
-		<div class="intro-body">
-            <div class="container">
-                <div class="row">
-                    <div class="col-md-8 col-md-offset-2">
-                        <h1 class="brand-heading">{{tpl:ContactMePageTitle encode_html="1"}}</h1>
-						<hr class="star-light">
-                        <div class="intro-text">{{tpl:ContactMeFormCaption}}</div>
-                    </div>
-					
-                </div>
-            </div>
-        </div>
-		
-    </header>
 
-    <!-- Content Section -->
-    <section id="content" class="container content-section text-center" role="main">
-        <div class="row">
-            <div class="col-lg-8 col-lg-offset-2">
-				<article class="post">
-				<tpl:ContactMeIf sent="1">{{tpl:ContactMeMsgSuccess}}</tpl:ContactMeIf>
-
-				<tpl:ContactMeIf error="1">{{tpl:ContactMeMsgError}}</tpl:ContactMeIf>
-
-				<tpl:ContactMeIf sent="0">
-				
-				<form action="{{tpl:ContactMeURL}}#content" method="post" id="comment-form" class="contactme">
-				  <fieldset>
-					<p class="field"><label for="c_name">{{tpl:lang Name or nickname}}&nbsp;:</label>
-					<input name="c_name" id="c_name" type="text" size="30" maxlength="255"
-					value="{{tpl:ContactMeName encode_html="1"}}" />
-					</p>
-
-					<p class="field"><label for="c_mail">{{tpl:lang Email address}}&nbsp;:</label>
-					<input name="c_mail" id="c_mail" type="text" size="30" maxlength="255"
-					value="{{tpl:ContactMeEmail encode_html="1"}}" />
-					</p>
-
-					<p class="field"><label for="c_site">{{tpl:lang Website}}
-					({{tpl:lang optional}})&nbsp;:</label>
-					<input name="c_site" id="c_site" type="text" size="30" maxlength="255"
-					value="{{tpl:ContactMeSite encode_html="1"}}" />
-					</p>
-
-					<p class="field"><label for="c_subject">{{tpl:lang Subject}}&nbsp;:</label>
-					<input name="c_subject" id="c_subject" type="text" size="30" maxlength="255"
-					value="{{tpl:ContactMeSubject encode_html="1"}}" />
-					</p>
-
-					<p style="display:none"><input name="f_mail" type="text" size="30"
-					maxlength="255" value="" /></p>
-
-					<p class="field"><label for="c_message">{{tpl:lang Message}}&nbsp;:</label>
-					<textarea name="c_message" id="c_message" cols="35"
-					rows="7">{{tpl:ContactMeMessage raw="1" encode_html="1"}}</textarea>
-					</p>
-
-					<p><input type="submit"  class="btn btn-default btn-lgw" value="{{tpl:lang send}}" /></p>
-				  </fieldset>
-				</form>
-				</tpl:ContactMeIf>
-				</article>
-				
-				
+	<!-- Intro Header -->
+	<header class="masthead bg-primary text-white text-center">
+		<div class="container d-flex align-items-center flex-column">
+			<!-- Masthead Avatar Image-->
+			<img class="masthead-avatar mb-5" src="{{tpl:BlogThemeURL}}/img/home.png" alt="" />
+			<!-- Masthead Heading-->
+			<h1 class="masthead-heading text-uppercase mb-0">{{tpl:ContactMePageTitle encode_html="1"}}</h1>
+			<!-- Icon Divider-->
+			<div class="divider-custom divider-light">
+				<div class="divider-custom-line"></div>
+				<div class="divider-custom-icon"><i class="fas fa-star"></i></div>
+				<div class="divider-custom-line"></div>
 			</div>
-        </div>
-    </section>
+			<!-- Masthead Subheading-->
+			<p class="masthead-subheading font-weight-light mb-0">{{tpl:ContactMeFormCaption encode_html="1" remove_html="1"}}</p>
+		</div>
+	</header>
 
-    <!-- Menubar Section -->
+	<!-- Content Section -->
+	<section id="content" class="container px-4 px-lg-5 content-section text-center" role="main">
+		<div class="row gx-4 gx-lg-5 justify-content-center">
+			<div class="col-lg-10">
+				<h2 class="sr-only sr-only-focusable">{{tpl:lang Entry}}</h2>
+				<article class="post">
+					<tpl:ContactMeIf sent="1">{{tpl:ContactMeMsgSuccess}}</tpl:ContactMeIf>
+
+					<tpl:ContactMeIf error="1">{{tpl:ContactMeMsgError}}</tpl:ContactMeIf>
+
+					<tpl:ContactMeIf sent="0">
+
+						<form action="{{tpl:ContactMeURL}}#content" method="post" id="comment-form" class="contactme">
+							<fieldset>
+								<p class="field"><label for="c_name">{{tpl:lang Name or nickname}}&nbsp;:</label>
+									<input name="c_name" id="c_name" type="text" size="30" maxlength="255"
+										value="{{tpl:ContactMeName encode_html=" 1"}}" />
+								</p>
+
+								<p class="field"><label for="c_mail">{{tpl:lang Email address}}&nbsp;:</label>
+									<input name="c_mail" id="c_mail" type="text" size="30" maxlength="255"
+										value="{{tpl:ContactMeEmail encode_html=" 1"}}" />
+								</p>
+
+								<p class="field"><label for="c_site">{{tpl:lang Website}}
+										({{tpl:lang optional}})&nbsp;:</label>
+									<input name="c_site" id="c_site" type="text" size="30" maxlength="255"
+										value="{{tpl:ContactMeSite encode_html=" 1"}}" />
+								</p>
+
+								<p class="field"><label for="c_subject">{{tpl:lang Subject}}&nbsp;:</label>
+									<input name="c_subject" id="c_subject" type="text" size="30" maxlength="255"
+										value="{{tpl:ContactMeSubject encode_html=" 1"}}" />
+								</p>
+
+								<p style="display:none"><input name="f_mail" type="text" size="30" maxlength="255"
+										value="" /></p>
+
+								<p class="field"><label for="c_message">{{tpl:lang Message}}&nbsp;:</label>
+									<textarea name="c_message" id="c_message" cols="35"
+										rows="7">{{tpl:ContactMeMessage raw="1" encode_html="1"}}</textarea>
+								</p>
+
+								<p><input type="submit" class="btn btn-default btn-lgw" value="{{tpl:lang send}}" /></p>
+							</fieldset>
+						</form>
+					</tpl:ContactMeIf>
+				</article>
+				<p><a href="#page-top" class="btn btn-circle page-scroll up"><i
+							class="fa fa-angle-double-up animated"></i></a></p>
+
+			</div>
+		</div>
+	</section>
+
+	<!-- Menubar Section -->
 	{{tpl:include src="_menubar.html"}}
 
-    <!-- Footer -->
-    {{tpl:include src="_footer.html"}}
+	<!-- Footer -->
+	{{tpl:include src="_footer.html"}}
 
 </body>
 
