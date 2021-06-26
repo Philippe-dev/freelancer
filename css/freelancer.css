@@ -220,9 +220,14 @@ hr.star-primary:after {
 
 .masthead-avatar {
   object-fit: cover;
+  width: 8rem;
+  height: 8rem;
+}
+
+.dc-home .masthead-avatar {
+  object-fit: cover;
   width: 15rem;
   height: 15rem;
-  border: 2px solid 
 }
 
 /* ------------------------------------------------------------
