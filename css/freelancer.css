@@ -293,7 +293,6 @@ section.success {
   margin: .5em 0;
   line-height: 1.17;
   font-size: 2.8em;
-  text-align: center
 }
 
 @media (max-width: 320px) {
