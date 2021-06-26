@@ -15,104 +15,9 @@ if (!defined('DC_RC_PATH')) {
 
 l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/main');
 
-# Freelancer random image CSS and js files
-$core->addBehavior('publicHeadContent', ['freelancerPublic','publicHeadContent']);
-$core->addBehavior('publicFooterContent', ['freelancerPublic','publicFooterContent']);
-
 # Simple menu template functions
 $core->tpl->addValue('FreelancerSimpleMenu', ['tplFreelancerSimpleMenu', 'FreelancerSimpleMenu']);
-
-class freelancerPublic
-{
-    public static function publicHeadContent($core)
-    {
-        $core = $GLOBALS['core'];
-
-        # Settings
-        if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
-            $theme_url = http::concatURL($core->blog->settings->system->themes_url, '/' . $core->blog->settings->system->theme);
-        } else {
-            $theme_url = http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
-        }
-
-        $sb = $core->blog->settings->themes->get($core->blog->settings->system->theme . '_behavior');
-        $sb = @unserialize($sb);
-
-        if (!is_array($sb)) {
-            $sb = [];
-        }
-
-        if (!isset($sb['default-image'])) {
-            $sb['default-image'] = 1;
-        }
-
-        $si = $core->blog->settings->themes->get($core->blog->settings->system->theme . '_images');
-        $si = @unserialize($si);
-
-        if (!is_array($si)) {
-            $si = [];
-        }
-
-        if (!isset($si['default-image-url'])) {
-            $si['default-image-url'] = $theme_url . '/img/intro-bg.jpg';
-        }
-
-        if (!isset($si['default-image-tb-url'])) {
-            $si['default-image-tb-url'] = $theme_url . '/img/.intro-bg_s.jpg';
-        }
-
-        for ($i = 0; $i < 6; $i++) {
-            if (!isset($si['random-image-' . $i . '-url'])) {
-                $si['random-image-' . $i . '-url'] = $theme_url . '/img/bg-intro-' . $i . '.jpg';
-            }
-            if (!isset($si['random-image-' . $i . '-tb-url'])) {
-                $si['random-image-' . $i . '-tb-url'] = $theme_url . '/img/.bg-intro-' . $i . '_s.jpg';
-            }
-        }
-
-        $rs = '<style>';
-        $rs .= '.intro { background-image: url("' . $si['default-image-url'] . '"); }';
-        if ($sb['default-image'] != 1) {
-            for ($i = 0; $i < 6; $i++) {
-                $rs .= '.intro.round' . $i . ' {' .
-                    'background: #555 url(' . $si['random-image-' . $i . '-url'] . ');' .
-                    'background-size: cover;' .
-                    'background-position: center;' .
-                '}';
-            }
-            $rs .= '.intro { background-image: none; }';
-        }
-        $rs .= '</style>';
-        echo $rs;
-    }
-    public static function publicFooterContent($core)
-    {
-        $core = $GLOBALS['core'];
-
-        # Settings
-        $sb = $core->blog->settings->themes->get($core->blog->settings->system->theme . '_behavior');
-        $sb = @unserialize($sb);
-
-        if (!is_array($sb)) {
-            $sb = [];
-        }
-
-        if (!isset($sb['default-image'])) {
-            $sb['default-image'] = 1;
-        }
-
-        if ($sb['default-image'] == 1) {
-            return;
-        }
-        echo
-        '<script>' . "\n" .
-            "$(document).ready(function() {
-            var round = parseInt(Math.random()*6);
-                $('header.intro').addClass('round'+round);
-            });" .
-        "</script>\n";
-    }
-}
+$core->tpl->addValue('freelancerUserImageSrc', ['tplFreelancerTheme', 'freelancerUserImageSrc']);
 
 class tplFreelancerSimpleMenu
 {
@@ -237,5 +142,33 @@ class tplFreelancerSimpleMenu
         }
 
         return $ret;
+    }
+}
+class tplFreelancerTheme
+{
+    public static function freelancerUserImageSrc($attr)
+    {
+        $core = $GLOBALS['core'];
+
+        if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
+            $theme_url = \http::concatURL($core->blog->settings->system->themes_url, '/' . $core->blog->settings->system->theme);
+        } else {
+            $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
+        }
+        
+        $freelancer_default_image_url = $theme_url ."/img/home.png";
+
+        $s = $core->blog->settings->themes->get($core->blog->settings->system->theme . '_style');
+        $s = @unserialize($s);
+
+        if (!is_array($s)) {
+            $s = [];
+        }
+        if (!isset($s['freelancer_user_image']) || empty($s['freelancer_user_image'])) {
+            $s['freelancer_user_image'] = $freelancer_default_image_url;
+        }
+        return
+            "<?php\n" .
+            "echo \"".$s['freelancer_user_image']."\" ?>\n";
     }
 }

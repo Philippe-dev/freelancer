@@ -1,0 +1,13 @@
+.img-profile {
+    border-radius: 50%;
+    border: .5rem #c9c9c9 solid;
+}
+
+.freelancer-buttons {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.box img {
+    object-fit: cover
+}
