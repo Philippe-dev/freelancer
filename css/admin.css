@@ -1,6 +1,9 @@
 .img-profile {
     border-radius: 50%;
-    border: .5rem #c9c9c9 solid;
+    border: 2px #c9c9c9 solid;
+    object-fit: cover;
+    width: 22rem;
+    height: 22rem;
 }
 
 .freelancer-buttons {
