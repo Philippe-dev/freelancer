@@ -8,7 +8,8 @@
  * @copyright Philippe aka amalgame
  * @copyright GPL-2.0-only
  */
-namespace themes\freelancer;
+
+ namespace themes\freelancer;
 
 if (!defined('DC_RC_PATH')) {
     return;
