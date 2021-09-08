@@ -8,16 +8,17 @@
  * @author Philippe aka amalgame and contributors
  * @copyright GPL-2.0
  */
+namespace themes\freelancer;
 
 if (!defined('DC_RC_PATH')) {
     return;
 }
 
-l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/main');
+\l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/main');
 
 # Simple menu template functions
-$core->tpl->addValue('FreelancerSimpleMenu', ['tplFreelancerSimpleMenu', 'FreelancerSimpleMenu']);
-$core->tpl->addValue('freelancerUserImageSrc', ['tplFreelancerTheme', 'freelancerUserImageSrc']);
+$core->tpl->addValue('FreelancerSimpleMenu', [__NAMESPACE__ . '\tplFreelancerSimpleMenu', 'FreelancerSimpleMenu']);
+$core->tpl->addValue('freelancerUserImageSrc', [__NAMESPACE__ . '\tplFreelancerTheme', 'freelancerUserImageSrc']);
 
 class tplFreelancerSimpleMenu
 {
@@ -38,7 +39,7 @@ class tplFreelancerSimpleMenu
             $description = '';
         }
 
-        return '<?php echo tplFreelancerSimpleMenu::displayMenu(' .
+        return '<?php echo ' . __NAMESPACE__ . '\tplFreelancerSimpleMenu::displayMenu(' .
         "'" . addslashes($class) . "'," .
         "'" . addslashes($id) . "'," .
         "'" . addslashes($description) . "'" .
@@ -59,10 +60,10 @@ class tplFreelancerSimpleMenu
         if (is_array($menu)) {
             // Current relative URL
             $url     = $_SERVER['REQUEST_URI'];
-            $abs_url = http::getHost() . $url;
+            $abs_url = \http::getHost() . $url;
 
             // Home recognition var
-            $home_url       = html::stripHostURL($core->blog->url);
+            $home_url       = \html::stripHostURL($core->blog->url);
             $home_directory = dirname($home_url);
             if ($home_directory != '/') {
                 $home_directory = $home_directory . '/';
@@ -72,7 +73,7 @@ class tplFreelancerSimpleMenu
             foreach ($menu as $i => $m) {
                 # $href = lien de l'item de menu
                 $href = $m['url'];
-                $href = html::escapeHTML($href);
+                $href = \html::escapeHTML($href);
 
                 # Cope with request only URL (ie ?query_part)
                 $href_part = '';
@@ -91,13 +92,13 @@ class tplFreelancerSimpleMenu
 
                 if ($m['descr']) {
                     if (($description == 'title' || $description == 'both') && $targetBlank) {
-                        $title = html::escapeHTML(__($m['descr'])) . ' (' .
+                        $title = \html::escapeHTML(__($m['descr'])) . ' (' .
                         __('new window') . ')';
                     } elseif ($description == 'title' || $description == 'both') {
-                        $title = html::escapeHTML(__($m['descr']));
+                        $title = \html::escapeHTML(__($m['descr']));
                     }
                     if ($description == 'span' || $description == 'both') {
-                        $span = ' <span class="simple-menu-descr">' . html::escapeHTML(__($m['descr'])) . '</span>';
+                        $span = ' <span class="simple-menu-descr">' . \html::escapeHTML(__($m['descr'])) . '</span>';
                     }
                 }
 
@@ -108,9 +109,9 @@ class tplFreelancerSimpleMenu
                     $title = (empty($title) ? __('Active page') : $title . ' (' . __('active page') . ')');
                 }
 
-                $label = html::escapeHTML(__($m['label']));
+                $label = \html::escapeHTML(__($m['label']));
 
-                $item = new ArrayObject([
+                $item = new \ArrayObject([
                     'url'    => $href,   // URL
                     'label'  => $label,  // <a> link label
                     'title'  => $title,  // <a> link title (optional)
@@ -148,6 +149,11 @@ class tplFreelancerTheme
 {
     public static function freelancerUserImageSrc($attr)
     {
+        return '<?php echo ' . __NAMESPACE__ . '\tplFreelancerTheme::freelancerUserImageSrcHelper(); ?>';
+    }
+    
+    public static function freelancerUserImageSrcHelper ()
+    {
         $core = $GLOBALS['core'];
 
         if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
@@ -167,8 +173,6 @@ class tplFreelancerTheme
         if (!isset($s['freelancer_user_image']) || empty($s['freelancer_user_image'])) {
             $s['freelancer_user_image'] = $freelancer_default_image_url;
         }
-        return
-            "<?php\n" .
-            "echo \"".$s['freelancer_user_image']."\" ?>\n";
+        return $s['freelancer_user_image'];
     }
 }

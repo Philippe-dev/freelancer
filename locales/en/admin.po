@@ -1,0 +1,11 @@
+msgid "Category"
+msgstr ""
+
+msgid "Categories"
+msgstr ""
+
+msgid "Theme configuration upgraded."
+msgstr ""
+
+msgid "Profile image"
+msgstr ""
