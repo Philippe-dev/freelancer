@@ -7,7 +7,7 @@ $(function () {
     });
 
     $('#freelancer_user_image_reset').on('click', function (e) {
-        var url = $('input[name="theme-url"]').val() + '/img/home.png';
+        const url = $('input[name="theme-url"]').val() + '/img/home.png';
         $('#freelancer_user_image').val(url);
         $('#freelancer_user_image_src').attr('src', url);
     });
