@@ -152,7 +152,7 @@ class tplFreelancerTheme
         return '<?php echo ' . __NAMESPACE__ . '\tplFreelancerTheme::freelancerUserImageSrcHelper(); ?>';
     }
     
-    public static function freelancerUserImageSrcHelper ()
+    public static function freelancerUserImageSrcHelper()
     {
         $core = $GLOBALS['core'];
 

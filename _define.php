@@ -17,9 +17,9 @@ if (!defined('DC_RC_PATH')) {
 
 $this->registerModule(
     "Freelancer",                           		// Name
-    "A Bootstrap 5 theme for Dotclear",               // Description
+    "A Bootstrap 5 theme for Dotclear",             // Description
     "Philippe aka amalgame and contributors",       // Author
-    '2.1',                                     		// Version
+    '2.1.1',                                     	// Version
     [                                          		// Properties
         'requires'          => [['core', '2.19']], 	// Dependencies
         'standalone_config' => true,
