@@ -5,10 +5,9 @@
  * @package Dotclear
  * @subpackage Themes
  *
- * @copyright Philippe aka amalgame
- * @copyright GPL-2.0-only
+ * @author Philippe aka amalgame and contributors
+ * @copyright GPL-2.0
  */
-
 
 if (!defined('DC_CONTEXT_ADMIN')) {
     return;
@@ -23,10 +22,10 @@ if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
 } else {
     $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
 }
-$freelancer_default_image_url = $theme_url."/img/home.png";
+$freelancer_default_image_url = $theme_url . '/img/home.png';
 
 $s = $GLOBALS['core']->blog->settings->themes->get($GLOBALS['core']->blog->settings->system->theme . '_style');
-$s = @unserialize($s);
+$s = $s ? (unserialize($s) ?: []) : [];
 
 if (!is_array($s)) {
     $s = [];
@@ -42,13 +41,13 @@ if (file_exists(dirname(__FILE__) . '/locales/' . $_lang . '/resources.php')) {
 
 if (!empty($_POST)) {
     try {
-        # HTML
+        // HTML
         if (!empty($_POST['freelancer_user_image'])) {
             $s['freelancer_user_image'] = $_POST['freelancer_user_image'];
         } else {
             $s['freelancer_user_image'] = $freelancer_default_image_url;
         }
-        
+
         $core->blog->settings->addNamespace('themes');
         $core->blog->settings->themes->put($core->blog->settings->system->theme . '_style', serialize($s));
 
@@ -91,7 +90,6 @@ echo '</div>';
 echo '<p class="clear"><input type="submit" value="' . __('Save') . '" />' . $core->formNonce() . '</p>';
 echo form::hidden(['theme-url'], $theme_url);
 echo '</form>';
-
 
 dcPage::helpBlock('freelancer');
 

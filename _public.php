@@ -16,23 +16,23 @@ if (!defined('DC_RC_PATH')) {
 
 \l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/main');
 
-# Simple menu template functions
+// Simple menu template functions
 $core->tpl->addValue('FreelancerSimpleMenu', [__NAMESPACE__ . '\tplFreelancerSimpleMenu', 'FreelancerSimpleMenu']);
 $core->tpl->addValue('freelancerUserImageSrc', [__NAMESPACE__ . '\tplFreelancerTheme', 'freelancerUserImageSrc']);
 
 class tplFreelancerSimpleMenu
 {
-    # Template function
+    // Template function
     public static function FreelancerSimpleMenu($attr)
     {
         global $core;
 
-        if (!(boolean) $core->blog->settings->system->simpleMenu_active) {
+        if (!(bool) $core->blog->settings->system->simpleMenu_active) {
             return '';
         }
 
-        $class       = isset($attr['class']) ? trim($attr['class']) : '';
-        $id          = isset($attr['id']) ? trim($attr['id']) : '';
+        $class = isset($attr['class']) ? trim($attr['class']) : '';
+        $id = isset($attr['id']) ? trim($attr['id']) : '';
         $description = isset($attr['description']) ? trim($attr['description']) : '';
 
         if (!preg_match('#^(title|span|both|none)$#', $description)) {
@@ -52,18 +52,18 @@ class tplFreelancerSimpleMenu
 
         $ret = '';
 
-        if (!(boolean) $core->blog->settings->system->simpleMenu_active) {
+        if (!(bool) $core->blog->settings->system->simpleMenu_active) {
             return $ret;
         }
 
         $menu = $core->blog->settings->system->simpleMenu;
         if (is_array($menu)) {
             // Current relative URL
-            $url     = $_SERVER['REQUEST_URI'];
+            $url = $_SERVER['REQUEST_URI'];
             $abs_url = \http::getHost() . $url;
 
             // Home recognition var
-            $home_url       = \html::stripHostURL($core->blog->url);
+            $home_url = \html::stripHostURL($core->blog->url);
             $home_directory = dirname($home_url);
             if ($home_directory != '/') {
                 $home_directory = $home_directory . '/';
@@ -71,11 +71,11 @@ class tplFreelancerSimpleMenu
 
             // Menu items loop
             foreach ($menu as $i => $m) {
-                # $href = lien de l'item de menu
+                // $href = lien de l'item de menu
                 $href = $m['url'];
                 $href = \html::escapeHTML($href);
 
-                # Cope with request only URL (ie ?query_part)
+                // Cope with request only URL (ie ?query_part)
                 $href_part = '';
                 if ($href != '' && substr($href, 0, 1) == '?') {
                     $href_part = substr($href, 1);
@@ -83,7 +83,7 @@ class tplFreelancerSimpleMenu
 
                 $targetBlank = ((isset($m['targetBlank'])) && ($m['targetBlank'])) ? true : false;
 
-                # Active item test
+                // Active item test
                 $active = false;
                 if (($url == $href) || ($abs_url == $href) || ($_SERVER['URL_REQUEST_PART'] == $href) || (($href_part != '') && ($_SERVER['URL_REQUEST_PART'] == $href_part)) || (($_SERVER['URL_REQUEST_PART'] == '') && (($href == $home_url) || ($href == $home_directory)))) {
                     $active = true;
@@ -112,15 +112,15 @@ class tplFreelancerSimpleMenu
                 $label = \html::escapeHTML(__($m['label']));
 
                 $item = new \ArrayObject([
-                    'url'    => $href,   // URL
-                    'label'  => $label,  // <a> link label
-                    'title'  => $title,  // <a> link title (optional)
-                    'span'   => $span,   // description (will be displayed after <a> link)
+                    'url' => $href,   // URL
+                    'label' => $label,  // <a> link label
+                    'title' => $title,  // <a> link title (optional)
+                    'span' => $span,   // description (will be displayed after <a> link)
                     'active' => $active, // status (true/false)
-                    'class'  => ''      // additional <li> class (optional)
+                    'class' => ''      // additional <li> class (optional)
                 ]);
 
-                # --BEHAVIOR-- publicSimpleMenuItem
+                // --BEHAVIOR-- publicSimpleMenuItem
                 $core->callBehavior('publicSimpleMenuItem', $i, $item);
 
                 $ret .= '<li class="nav-item li' . ($i + 1) .
@@ -151,7 +151,7 @@ class tplFreelancerTheme
     {
         return '<?php echo ' . __NAMESPACE__ . '\tplFreelancerTheme::freelancerUserImageSrcHelper(); ?>';
     }
-    
+
     public static function freelancerUserImageSrcHelper()
     {
         $core = $GLOBALS['core'];
@@ -161,11 +161,11 @@ class tplFreelancerTheme
         } else {
             $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
         }
-        
-        $freelancer_default_image_url = $theme_url ."/img/home.png";
+
+        $freelancer_default_image_url = $theme_url . '/img/home.png';
 
         $s = $core->blog->settings->themes->get($core->blog->settings->system->theme . '_style');
-        $s = @unserialize($s);
+        $s = $s ? (unserialize($s) ?: []) : [];
 
         if (!is_array($s)) {
             $s = [];

@@ -5,10 +5,9 @@
  * @package Dotclear
  * @subpackage Themes
  *
- * @copyright Philippe aka amalgame
- * @copyright GPL-2.0-only
+ * @author Philippe aka amalgame and contributors
+ * @copyright GPL-2.0
  */
-
  namespace themes\freelancer;
 
 if (!defined('DC_RC_PATH')) {
@@ -21,7 +20,7 @@ if (!defined('DC_CONTEXT_ADMIN')) {
 }
 // admin part below
 
-# Behaviors
+// Behaviors
 $GLOBALS['core']->addBehavior('adminPageHTMLHead', [__NAMESPACE__ . '\tplFreelancerThemeAdmin', 'adminPageHTMLHead']);
 $GLOBALS['core']->addBehavior('adminPopupMedia', [__NAMESPACE__ . '\tplFreelancerThemeAdmin', 'adminPopupMedia']);
 
@@ -40,8 +39,8 @@ class tplFreelancerThemeAdmin
             $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
         }
 
-        echo '<script src="' . $theme_url . '/js/admin.js' . '"></script>'."\n".
-       '<link rel="stylesheet" media="screen" href="' . $theme_url . '/css/admin.css'. '" />'."\n";
+        echo '<script src="' . $theme_url . '/js/admin.js' . '"></script>' . "\n" .
+       '<link rel="stylesheet" media="screen" href="' . $theme_url . '/css/admin.css' . '" />' . "\n";
     }
 
     public static function adminPopupMedia($editor = '')

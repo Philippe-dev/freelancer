@@ -6,8 +6,6 @@
  * @subpackage Themes
  *
  * @author Philippe aka amalgame and contributors
- *
- * @copyright Philippe Hénaff philippe@dissitou.org
  * @copyright GPL-2.0
  */
 
@@ -16,14 +14,14 @@ if (!defined('DC_RC_PATH')) {
 }
 
 $this->registerModule(
-    "Freelancer",                           		// Name
-    "A Bootstrap 5 theme for Dotclear",             // Description
-    "Philippe aka amalgame and contributors",       // Author
-    '2.1.1',                                     	// Version
+    'Freelancer',                           		// Name
+    'A Bootstrap 5 theme for Dotclear',             // Description
+    'Philippe aka amalgame and contributors',       // Author
+    '2.1.2',                                     	// Version
     [                                          		// Properties
-        'requires'          => [['core', '2.19']], 	// Dependencies
+        'requires' => [['core', '2.19']], 	        // Dependencies
         'standalone_config' => true,
-        'type'              => 'theme',
-        'tplset' 			=> 'mustek'
+        'type' => 'theme',
+        'tplset' => 'mustek',
     ]
 );
