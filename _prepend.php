@@ -30,7 +30,7 @@ class tplFreelancerThemeAdmin
     {
         $core = $GLOBALS['core'];
 
-        if ($core->blog->settings->system->theme != 'freelancer') {
+        if ($core->blog->settings->system->theme !== basename(dirname(__FILE__))) {
             return;
         }
         if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
