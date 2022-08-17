@@ -14,7 +14,7 @@ if (!defined('DC_CONTEXT_ADMIN')) {
     return;
 }
 
-l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/admin');
+\l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/admin');
 
 $standalone_config = (bool) \dcCore::app()->themes->moduleInfo(\dcCore::app()->blog->settings->system->theme, 'standalone_config');
 
@@ -58,7 +58,7 @@ if (!empty($_POST)) {
         // Template cache reset
         \dcCore::app()->emptyTemplatesCache();
 
-        dcPage::success(__('Theme configuration upgraded.'), true, true);
+        \dcPage::success(__('Theme configuration upgraded.'), true, true);
     } catch (Exception $e) {
         \dcCore::app()->error->add($e->getMessage());
     }
@@ -84,15 +84,15 @@ echo '<p class="freelancer-buttons"><button type="button" id="freelancer_user_im
 '<button class="delete" type="button" id="freelancer_user_image_reset">' . __('Reset') . '</button>' .
 '</p>' ;
 
-echo '<p class="hidden-if-js">' . form::field('freelancer_user_image', 30, 255, $s['freelancer_user_image']) . '</p>';
+echo '<p class="hidden-if-js">' . \form::field('freelancer_user_image', 30, 255, $s['freelancer_user_image']) . '</p>';
 
 echo '</div>';
 
 echo '<p class="clear"><input type="submit" value="' . __('Save') . '" />' . \dcCore::app()->formNonce() . '</p>';
-echo form::hidden(['theme-url'], $theme_url);
+echo \form::hidden(['theme-url'], $theme_url);
 echo '</form>';
 
-dcPage::helpBlock('freelancer');
+\dcPage::helpBlock('freelancer');
 
 // Legacy mode
 if (!$standalone_config) {
