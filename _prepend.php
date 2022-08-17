@@ -21,22 +21,21 @@ if (!defined('DC_CONTEXT_ADMIN')) {
 // admin part below
 
 // Behaviors
-$GLOBALS['core']->addBehavior('adminPageHTMLHead', [__NAMESPACE__ . '\tplFreelancerThemeAdmin', 'adminPageHTMLHead']);
-$GLOBALS['core']->addBehavior('adminPopupMedia', [__NAMESPACE__ . '\tplFreelancerThemeAdmin', 'adminPopupMedia']);
+\dcCore::app()->addBehavior('adminPageHTMLHead', [__NAMESPACE__ . '\tplFreelancerThemeAdmin', 'adminPageHTMLHead']);
+\dcCore::app()->addBehavior('adminPopupMedia', [__NAMESPACE__ . '\tplFreelancerThemeAdmin', 'adminPopupMedia']);
 
 class tplFreelancerThemeAdmin
 {
     public static function adminPageHTMLHead()
     {
-        $core = $GLOBALS['core'];
 
-        if ($core->blog->settings->system->theme !== basename(dirname(__FILE__))) {
+        if (\dcCore::app()->blog->settings->system->theme !== basename(dirname(__FILE__))) {
             return;
         }
-        if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
-            $theme_url = \http::concatURL($core->blog->settings->system->themes_url, '/' . $core->blog->settings->system->theme);
+        if (preg_match('#^http(s)?://#', \dcCore::app()->blog->settings->system->themes_url)) {
+            $theme_url = \http::concatURL(\dcCore::app()->blog->settings->system->themes_url, '/' . \dcCore::app()->blog->settings->system->theme);
         } else {
-            $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
+            $theme_url = \http::concatURL(\dcCore::app()->blog->url, \dcCore::app()->blog->settings->system->themes_url . '/' . \dcCore::app()->blog->settings->system->theme);
         }
 
         echo '<script src="' . $theme_url . '/js/admin.js' . '"></script>' . "\n" .
@@ -45,15 +44,15 @@ class tplFreelancerThemeAdmin
 
     public static function adminPopupMedia($editor = '')
     {
-        $core = $GLOBALS['core'];
+       
 
         if (empty($editor) || $editor != 'admin.blog.theme') {
             return;
         }
-        if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
-            $theme_url = \http::concatURL($core->blog->settings->system->themes_url, '/' . $core->blog->settings->system->theme);
+        if (preg_match('#^http(s)?://#', \dcCore::app()->blog->settings->system->themes_url)) {
+            $theme_url = \http::concatURL(\dcCore::app()->blog->settings->system->themes_url, '/' . \dcCore::app()->blog->settings->system->theme);
         } else {
-            $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
+            $theme_url = \http::concatURL(\dcCore::app()->blog->url, \dcCore::app()->blog->settings->system->themes_url . '/' . \dcCore::app()->blog->settings->system->theme);
         }
 
         return '<script src="' . $theme_url . '/js/popup_media.js' . '"></script>';

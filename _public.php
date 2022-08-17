@@ -17,17 +17,16 @@ if (!defined('DC_RC_PATH')) {
 \l10n::set(dirname(__FILE__) . '/locales/' . $_lang . '/main');
 
 // Simple menu template functions
-$core->tpl->addValue('FreelancerSimpleMenu', [__NAMESPACE__ . '\tplFreelancerSimpleMenu', 'FreelancerSimpleMenu']);
-$core->tpl->addValue('freelancerUserImageSrc', [__NAMESPACE__ . '\tplFreelancerTheme', 'freelancerUserImageSrc']);
+\dcCore::app()->tpl->addValue('FreelancerSimpleMenu', [__NAMESPACE__ . '\tplFreelancerSimpleMenu', 'FreelancerSimpleMenu']);
+\dcCore::app()->tpl->addValue('freelancerUserImageSrc', [__NAMESPACE__ . '\tplFreelancerTheme', 'freelancerUserImageSrc']);
 
 class tplFreelancerSimpleMenu
 {
     // Template function
     public static function FreelancerSimpleMenu($attr)
     {
-        global $core;
 
-        if (!(bool) $core->blog->settings->system->simpleMenu_active) {
+        if (!(bool) \dcCore::app()->blog->settings->system->simpleMenu_active) {
             return '';
         }
 
@@ -48,22 +47,21 @@ class tplFreelancerSimpleMenu
 
     public static function displayMenu($class = '', $id = '', $description = '')
     {
-        global $core;
 
         $ret = '';
 
-        if (!(bool) $core->blog->settings->system->simpleMenu_active) {
+        if (!(bool) \dcCore::app()->blog->settings->system->simpleMenu_active) {
             return $ret;
         }
 
-        $menu = $core->blog->settings->system->simpleMenu;
+        $menu = \dcCore::app()->blog->settings->system->simpleMenu;
         if (is_array($menu)) {
             // Current relative URL
             $url = $_SERVER['REQUEST_URI'];
             $abs_url = \http::getHost() . $url;
 
             // Home recognition var
-            $home_url = \html::stripHostURL($core->blog->url);
+            $home_url = \html::stripHostURL(\dcCore::app()->blog->url);
             $home_directory = dirname($home_url);
             if ($home_directory != '/') {
                 $home_directory = $home_directory . '/';
@@ -121,7 +119,7 @@ class tplFreelancerSimpleMenu
                 ]);
 
                 // --BEHAVIOR-- publicSimpleMenuItem
-                $core->callBehavior('publicSimpleMenuItem', $i, $item);
+                \dcCore::app()->callBehavior('publicSimpleMenuItem', $i, $item);
 
                 $ret .= '<li class="nav-item li' . ($i + 1) .
                     ($item['active'] ? ' active' : '') .
@@ -154,17 +152,16 @@ class tplFreelancerTheme
 
     public static function freelancerUserImageSrcHelper()
     {
-        $core = $GLOBALS['core'];
 
-        if (preg_match('#^http(s)?://#', $core->blog->settings->system->themes_url)) {
-            $theme_url = \http::concatURL($core->blog->settings->system->themes_url, '/' . $core->blog->settings->system->theme);
+        if (preg_match('#^http(s)?://#', \dcCore::app()->blog->settings->system->themes_url)) {
+            $theme_url = \http::concatURL(\dcCore::app()->blog->settings->system->themes_url, '/' . \dcCore::app()->blog->settings->system->theme);
         } else {
-            $theme_url = \http::concatURL($core->blog->url, $core->blog->settings->system->themes_url . '/' . $core->blog->settings->system->theme);
+            $theme_url = \http::concatURL(\dcCore::app()->blog->url, \dcCore::app()->blog->settings->system->themes_url . '/' . \dcCore::app()->blog->settings->system->theme);
         }
 
         $freelancer_default_image_url = $theme_url . '/img/home.png';
 
-        $s = $core->blog->settings->themes->get($core->blog->settings->system->theme . '_style');
+        $s = \dcCore::app()->blog->settings->themes->get(\dcCore::app()->blog->settings->system->theme . '_style');
         $s = $s ? (unserialize($s) ?: []) : [];
 
         if (!is_array($s)) {
