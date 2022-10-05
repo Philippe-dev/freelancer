@@ -7,6 +7,6 @@
  * @copyright GPL-2.0-only
  */
 
-if (!isset($__resources['help']['freelancer'])) {
-    $__resources['help']['freelancer'] = dirname(__FILE__) . '/help/help.html';
+if (!isset(dcCore::app()->resources['help']['freelancer'])) {
+    dcCore::app()->resources['help']['freelancer'] = dirname(__FILE__) . '/help/help.html';
 }
