@@ -8,6 +8,7 @@
  * @author Philippe aka amalgame and contributors
  * @copyright GPL-2.0
  */
+
 namespace themes\freelancer;
 
 if (!defined('DC_RC_PATH')) {
@@ -25,13 +26,12 @@ class tplFreelancerSimpleMenu
     // Template function
     public static function FreelancerSimpleMenu($attr)
     {
-
         if (!(bool) \dcCore::app()->blog->settings->system->simpleMenu_active) {
             return '';
         }
 
-        $class = isset($attr['class']) ? trim($attr['class']) : '';
-        $id = isset($attr['id']) ? trim($attr['id']) : '';
+        $class       = isset($attr['class']) ? trim($attr['class']) : '';
+        $id          = isset($attr['id']) ? trim($attr['id']) : '';
         $description = isset($attr['description']) ? trim($attr['description']) : '';
 
         if (!preg_match('#^(title|span|both|none)$#', $description)) {
@@ -47,7 +47,6 @@ class tplFreelancerSimpleMenu
 
     public static function displayMenu($class = '', $id = '', $description = '')
     {
-
         $ret = '';
 
         if (!(bool) \dcCore::app()->blog->settings->system->simpleMenu_active) {
@@ -57,11 +56,11 @@ class tplFreelancerSimpleMenu
         $menu = \dcCore::app()->blog->settings->system->simpleMenu;
         if (is_array($menu)) {
             // Current relative URL
-            $url = $_SERVER['REQUEST_URI'];
+            $url     = $_SERVER['REQUEST_URI'];
             $abs_url = \http::getHost() . $url;
 
             // Home recognition var
-            $home_url = \html::stripHostURL(\dcCore::app()->blog->url);
+            $home_url       = \html::stripHostURL(\dcCore::app()->blog->url);
             $home_directory = dirname($home_url);
             if ($home_directory != '/') {
                 $home_directory = $home_directory . '/';
@@ -110,12 +109,12 @@ class tplFreelancerSimpleMenu
                 $label = \html::escapeHTML(__($m['label']));
 
                 $item = new \ArrayObject([
-                    'url' => $href,   // URL
-                    'label' => $label,  // <a> link label
-                    'title' => $title,  // <a> link title (optional)
-                    'span' => $span,   // description (will be displayed after <a> link)
+                    'url'    => $href,   // URL
+                    'label'  => $label,  // <a> link label
+                    'title'  => $title,  // <a> link title (optional)
+                    'span'   => $span,   // description (will be displayed after <a> link)
                     'active' => $active, // status (true/false)
-                    'class' => ''      // additional <li> class (optional)
+                    'class'  => '',      // additional <li> class (optional)
                 ]);
 
                 // --BEHAVIOR-- publicSimpleMenuItem
@@ -152,7 +151,6 @@ class tplFreelancerTheme
 
     public static function freelancerUserImageSrcHelper()
     {
-
         if (preg_match('#^http(s)?://#', \dcCore::app()->blog->settings->system->themes_url)) {
             $theme_url = \http::concatURL(\dcCore::app()->blog->settings->system->themes_url, '/' . \dcCore::app()->blog->settings->system->theme);
         } else {
@@ -170,6 +168,7 @@ class tplFreelancerTheme
         if (!isset($s['freelancer_user_image']) || empty($s['freelancer_user_image'])) {
             $s['freelancer_user_image'] = $freelancer_default_image_url;
         }
+
         return $s['freelancer_user_image'];
     }
 }

@@ -8,6 +8,7 @@
  * @author Philippe aka amalgame and contributors
  * @copyright GPL-2.0
  */
+
 namespace themes\freelancer;
 
 if (!defined('DC_CONTEXT_ADMIN')) {
