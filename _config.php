@@ -8,14 +8,11 @@
  * @author Philippe aka amalgame and contributors
  * @copyright GPL-2.0
  */
-
-namespace themes\freelancer;
-
 if (!defined('DC_CONTEXT_ADMIN')) {
     return;
 }
 
-\l10n::set(dirname(__FILE__) . '/locales/' . dcCore::app()->lang . '/admin');
+l10n::set(dirname(__FILE__) . '/locales/' . dcCore::app()->lang . '/admin');
 
 $standalone_config = (bool) \dcCore::app()->themes->moduleInfo(\dcCore::app()->blog->settings->system->theme, 'standalone_config');
 
