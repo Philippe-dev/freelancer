@@ -330,6 +330,7 @@ section.success {
 }
 
 .post-infos {
+  margin-top: 1em;
   margin-bottom: 8em;
   padding: .5em 1em;
   font-size: 0.875em;
