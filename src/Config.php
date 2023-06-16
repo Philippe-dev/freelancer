@@ -5,46 +5,36 @@
  * @package Dotclear
  * @subpackage Themes
  *
- * @author Philippe aka amalgame and contributors
+ * @author Start Bootstrap and Philippe aka amalgame
+ *
+ * @copyright Philippe Hénaff philippe@dissitou.org
  * @copyright GPL-2.0
  */
+declare(strict_types=1);
 
-namespace Dotclear\Theme\Freelancer;
+namespace Dotclear\Theme\freelancer;
 
 use dcCore;
 use dcNsProcess;
 use dcPage;
 use Exception;
 use form;
-use http;
-use l10n;
 
 class Config extends dcNsProcess
 {
     public static function init(): bool
     {
-        if (!defined('DC_CONTEXT_ADMIN')) {
+        static::$init = My::checkContext(My::CONFIG);
+
+        if (!static::$init) {
             return false;
         }
 
-        self::$init = true;
-
-        l10n::set(__DIR__ . '/../locales/' . dcCore::app()->lang . '/admin');
-
-        if (preg_match('#^http(s)?://#', dcCore::app()->blog->settings->system->themes_url)) {
-            $theme_url = http::concatURL(dcCore::app()->blog->settings->system->themes_url, '/' . dcCore::app()->blog->settings->system->theme);
-        } else {
-            $theme_url = http::concatURL(dcCore::app()->blog->url, dcCore::app()->blog->settings->system->themes_url . '/' . dcCore::app()->blog->settings->system->theme);
-        }
+        My::l10n('admin');
 
         dcCore::app()->admin->standalone_config = (bool) dcCore::app()->themes->moduleInfo(dcCore::app()->blog->settings->system->theme, 'standalone_config');
 
-        // Load contextual help
-        if (file_exists(__DIR__ . '/../locales/' . dcCore::app()->lang . '/resources.php')) {
-            require __DIR__ . '/../locales/' . dcCore::app()->lang . '/resources.php';
-        }
-
-        $freelancer_default_image_url = $theme_url . '/img/home.png';
+        $freelancer_default_image_url = My::fileURL('') . '/img/home.png';
 
         $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
@@ -58,7 +48,7 @@ class Config extends dcNsProcess
         }
 
         dcCore::app()->admin->style     = $style;
-        dcCore::app()->admin->theme_url = $theme_url;
+        dcCore::app()->admin->theme_url = My::fileURL('');
 
         return self::$init;
     }
@@ -68,7 +58,7 @@ class Config extends dcNsProcess
      */
     public static function process(): bool
     {
-        if (!self::$init) {
+        if (!static::$init) {
             return false;
         }
 
@@ -92,7 +82,7 @@ class Config extends dcNsProcess
                 // Template cache reset
                 dcCore::app()->emptyTemplatesCache();
 
-                dcPage::message(__('Theme configuration upgraded.'), true, true);
+                dcPage::success(__('Theme configuration upgraded.'), true, true);
             } catch (Exception $e) {
                 dcCore::app()->error->add($e->getMessage());
             }
@@ -106,7 +96,7 @@ class Config extends dcNsProcess
      */
     public static function render(): void
     {
-        if (!self::$init) {
+        if (!static::$init) {
             return;
         }
 

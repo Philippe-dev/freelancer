@@ -5,11 +5,14 @@
  * @package Dotclear
  * @subpackage Themes
  *
- * @author Philippe aka amalgame and contributors
+ * @author Start Bootstrap and Philippe aka amalgame
+ *
+ * @copyright Philippe Hénaff philippe@dissitou.org
  * @copyright GPL-2.0
  */
+declare(strict_types=1);
 
-namespace Dotclear\Theme\Freelancer;
+namespace Dotclear\Theme\freelancer;
 
 use ArrayObject;
 use dcCore;
@@ -22,18 +25,16 @@ class Frontend extends dcNsProcess
 {
     public static function init(): bool
     {
-        self::$init = defined('DC_RC_PATH');
-
-        return self::$init;
+        return (static::$init = My::checkContext(My::FRONTEND));
     }
 
     public static function process(): bool
     {
-        if (!self::$init) {
+        if (!static::$init) {
             return false;
         }
 
-        l10n::set(__DIR__ . '/../locales/' . dcCore::app()->lang . '/main');
+        My::l10n('main');
 
         dcCore::app()->tpl->addValue('freelancerSimpleMenu', [self::class, 'freelancerSimpleMenu']);
         dcCore::app()->tpl->addValue('freelancerUserImageSrc', [self::class, 'freelancerUserImageSrc']);
@@ -167,7 +168,7 @@ class Frontend extends dcNsProcess
     public static function freelancerUserImageSrcHelper()
     {
 
-        $freelancer_default_image_url = dcCore::app()->blog->settings->system->themes_url . '/' . dcCore::app()->blog->settings->system->theme . '/img/home.png';
+        $freelancer_default_image_url = My::fileURL('/img/home.png');
 
         $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];

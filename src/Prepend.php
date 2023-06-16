@@ -5,28 +5,28 @@
  * @package Dotclear
  * @subpackage Themes
  *
- * @author Philippe aka amalgame and contributors
+ * @author Start Bootstrap and Philippe aka amalgame
+ *
+ * @copyright Philippe Hénaff philippe@dissitou.org
  * @copyright GPL-2.0
  */
+declare(strict_types=1);
 
-namespace Dotclear\Theme\Freelancer;
+namespace Dotclear\Theme\freelancer;
 
 use dcCore;
 use dcNsProcess;
-use http;
 
 class Prepend extends dcNsProcess
 {
     public static function init(): bool
     {
-        self::$init = defined('DC_CONTEXT_ADMIN');
-
-        return self::$init;
+        return (static::$init = My::checkContext(My::PREPEND));
     }
 
     public static function process(): bool
     {
-        if (!self::$init) {
+        if (!static::$init) {
             return false;
         }
 
@@ -35,15 +35,10 @@ class Prepend extends dcNsProcess
                 return;
             }
 
-            if (preg_match('#^http(s)?://#', dcCore::app()->blog->settings->system->themes_url)) {
-                $theme_url = http::concatURL(dcCore::app()->blog->settings->system->themes_url, '/' . dcCore::app()->blog->settings->system->theme);
-            } else {
-                $theme_url = http::concatURL(dcCore::app()->blog->url, dcCore::app()->blog->settings->system->themes_url . '/' . dcCore::app()->blog->settings->system->theme);
-            }
-
-            echo '<script src="' . $theme_url . '/js/admin.js' . '"></script>' . "\n" .
-            '<script src="' . $theme_url . '/js/popup_media.js' . '"></script>' . "\n" .
-            '<link rel="stylesheet" media="screen" href="' . $theme_url . '/css/admin.css' . '" />' . "\n";
+            echo 
+            My::jsLoad('admin.js') . "\n" .
+            My::jsLoad('popup_media.js') . "\n" .
+            My::cssLoad('admin.css') . "\n" ;
         });
 
         return true;
