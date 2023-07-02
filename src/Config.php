@@ -61,17 +61,6 @@ class Config extends Process
             return false;
         }
 
-        dcCore::app()->addBehavior('adminPageHTMLHead', function () {
-            if (dcCore::app()->blog->settings->system->theme !== basename(dirname(__DIR__))) {
-                return;
-            }
-
-            echo
-            My::jsLoad('admin.js') . "\n" .
-            My::jsLoad('popup_media.js') . "\n" .
-            My::cssLoad('admin.css') . "\n" ;
-        });
-
         if (!empty($_POST)) {
             try {
                 // HTML
