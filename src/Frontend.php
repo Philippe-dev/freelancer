@@ -16,21 +16,20 @@ namespace Dotclear\Theme\freelancer;
 
 use ArrayObject;
 use dcCore;
-use dcNsProcess;
-use l10n;
-use http;
-use html;
+use Dotclear\Core\Process;
+use Dotclear\Helper\Html\Html;
+use Dotclear\Helper\Network\Http;
 
-class Frontend extends dcNsProcess
+class Frontend extends Process
 {
     public static function init(): bool
     {
-        return (static::$init = My::checkContext(My::FRONTEND));
+        return self::status(My::checkContext(My::FRONTEND));
     }
 
     public static function process(): bool
     {
-        if (!static::$init) {
+        if (!self::status()) {
             return false;
         }
 
@@ -75,10 +74,10 @@ class Frontend extends dcNsProcess
         if (is_array($menu)) {
             // Current relative URL
             $url     = $_SERVER['REQUEST_URI'];
-            $abs_url = http::getHost() . $url;
+            $abs_url = Http::getHost() . $url;
 
             // Home recognition var
-            $home_url       = html::stripHostURL(dcCore::app()->blog->url);
+            $home_url       = Html::stripHostURL(dcCore::app()->blog->url);
             $home_directory = dirname($home_url);
             if ($home_directory != '/') {
                 $home_directory = $home_directory . '/';
@@ -88,7 +87,7 @@ class Frontend extends dcNsProcess
             foreach ($menu as $i => $m) {
                 # $href = lien de l'item de menu
                 $href = $m['url'];
-                $href = html::escapeHTML($href);
+                $href = Html::escapeHTML($href);
 
                 # Cope with request only URL (ie ?query_part)
                 $href_part = '';
@@ -107,13 +106,13 @@ class Frontend extends dcNsProcess
 
                 if ($m['descr']) {
                     if (($description == 'title' || $description == 'both') && $targetBlank) {
-                        $title = html::escapeHTML(__($m['descr'])) . ' (' .
+                        $title = Html::escapeHTML(__($m['descr'])) . ' (' .
                         __('new window') . ')';
                     } elseif ($description == 'title' || $description == 'both') {
-                        $title = html::escapeHTML(__($m['descr']));
+                        $title = Html::escapeHTML(__($m['descr']));
                     }
                     if ($description == 'span' || $description == 'both') {
-                        $span = ' <span class="simple-menu-descr">' . html::escapeHTML(__($m['descr'])) . '</span>';
+                        $span = ' <span class="simple-menu-descr">' . Html::escapeHTML(__($m['descr'])) . '</span>';
                     }
                 }
 
@@ -124,7 +123,7 @@ class Frontend extends dcNsProcess
                     $title = (empty($title) ? __('Active page') : $title . ' (' . __('active page') . ')');
                 }
 
-                $label = html::escapeHTML(__($m['label']));
+                $label = Html::escapeHTML(__($m['label']));
 
                 $item = new ArrayObject([
                     'url'    => $href,   // URL
@@ -167,7 +166,6 @@ class Frontend extends dcNsProcess
 
     public static function freelancerUserImageSrcHelper()
     {
-
         $freelancer_default_image_url = My::fileURL('/img/home.png');
 
         $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
@@ -182,5 +180,4 @@ class Frontend extends dcNsProcess
 
         return $style['freelancer_user_image'];
     }
-
 }
