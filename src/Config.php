@@ -33,7 +33,7 @@ class Config extends Process
 
         dcCore::app()->admin->standalone_config = (bool) dcCore::app()->themes->moduleInfo(dcCore::app()->blog->settings->system->theme, 'standalone_config');
 
-        $freelancer_default_image_url = My::fileURL('') . '/img/home.png';
+        dcCore::app()->admin->freelancer_default_image_url = My::fileURL('') . '/img/home.png';
 
         $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
@@ -43,13 +43,13 @@ class Config extends Process
         }
 
         if (!isset($style['freelancer_user_image']) || empty($style['freelancer_user_image'])) {
-            $style['freelancer_user_image'] = $freelancer_default_image_url;
+            $style['freelancer_user_image'] = dcCore::app()->admin->freelancer_default_image_url;
         }
 
         dcCore::app()->admin->style     = $style;
         dcCore::app()->admin->theme_url = My::fileURL('');
 
-        return self::$init;
+        return self::status();
     }
 
     /**
@@ -68,7 +68,7 @@ class Config extends Process
                 if (!empty($_POST['freelancer_user_image'])) {
                     $style['freelancer_user_image'] = $_POST['freelancer_user_image'];
                 } else {
-                    $style['freelancer_user_image'] = $freelancer_default_image_url;
+                    $style['freelancer_user_image'] = dcCore::app()->admin->freelancer_default_image_url;
                 }
 
                 dcCore::app()->admin->style = $style;

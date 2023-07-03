@@ -30,16 +30,18 @@ class Prepend extends Process
             return false;
         }
 
-        dcCore::app()->addBehavior('adminPageHTMLHead', function () {
-            if (dcCore::app()->blog->settings->system->theme !== My::id()) {
-                return;
-            }
+        if (defined('DC_CONTEXT_ADMIN')) {
+            dcCore::app()->addBehavior('adminPageHTMLHead', function () {
+                if (dcCore::app()->blog->settings->system->theme !== My::id()) {
+                    return;
+                }
 
-            echo 
-            My::jsLoad('admin.js') . "\n" .
-            My::jsLoad('popup_media.js') . "\n" .
-            My::cssLoad('admin.css') . "\n" ;
-        });
+                echo
+                My::jsLoad('admin.js') . "\n" .
+                My::jsLoad('popup_media.js') . "\n" .
+                My::cssLoad('admin.css') . "\n" ;
+            });
+        }
 
         return true;
     }
