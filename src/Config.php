@@ -33,7 +33,7 @@ class Config extends Process
 
         dcCore::app()->admin->standalone_config = (bool) dcCore::app()->themes->moduleInfo(dcCore::app()->blog->settings->system->theme, 'standalone_config');
 
-        dcCore::app()->admin->freelancer_default_image_url = My::fileURL('') . '/img/home.png';
+        dcCore::app()->admin->freelancer_default_image_url = My::fileURL('/img/home.png');
 
         $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
