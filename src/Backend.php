@@ -17,11 +17,11 @@ namespace Dotclear\Theme\freelancer;
 use dcCore;
 use Dotclear\Core\Process;
 
-class Prepend extends Process
+class Backend extends Process
 {
     public static function init(): bool
     {
-        return self::status(My::checkContext(My::PREPEND));
+        return self::status(My::checkContext(My::BACKEND));
     }
 
     public static function process(): bool
@@ -30,18 +30,16 @@ class Prepend extends Process
             return false;
         }
 
-        if (defined('DC_CONTEXT_ADMIN')) {
-            dcCore::app()->addBehavior('adminPageHTMLHead', function () {
-                if (dcCore::app()->blog->settings->system->theme !== My::id()) {
-                    return;
-                }
+        dcCore::app()->addBehavior('adminPageHTMLHead', function () {
+            if (dcCore::app()->blog->settings->system->theme !== My::id()) {
+                return;
+            }
 
-                echo
-                My::jsLoad('admin.js') . "\n" .
-                My::jsLoad('popup_media.js') . "\n" .
-                My::cssLoad('admin.css') . "\n" ;
-            });
-        }
+            echo
+            My::jsLoad('admin.js') . "\n" .
+            My::jsLoad('popup_media.js') . "\n" .
+            My::cssLoad('admin.css') . "\n" ;
+        });
 
         return true;
     }
