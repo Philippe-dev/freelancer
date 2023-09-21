@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Theme\freelancer;
 
-use dcCore;
+use Dotclear\App;
 use Dotclear\Core\Process;
 
 class Backend extends Process
@@ -30,8 +30,8 @@ class Backend extends Process
             return false;
         }
 
-        dcCore::app()->addBehavior('adminPageHTMLHead', function () {
-            if (dcCore::app()->blog->settings->system->theme !== My::id()) {
+        App::behavior()->addBehavior('adminPageHTMLHead', function () {
+            if (App::blog()->settings->system->theme !== My::id()) {
                 return;
             }
 
