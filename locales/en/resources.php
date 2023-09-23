@@ -1,12 +1,12 @@
 <?php
 /**
- * @package Dotclear
- * @subpackage Themes
+ * @file
+ * @brief 		The module backend helper resource
+ * @ingroup 	freelancer
  *
- * @copyright Olivier Meunier & Association Dotclear
- * @copyright GPL-2.0-only
+ * @package 	Dotclear
+ *
+ * @copyright 	Olivier Meunier & Association Dotclear
+ * @copyright 	GPL-2.0-only
  */
-
-if (!isset(dcCore::app()->resources['help']['freelancer'])) {
-    dcCore::app()->resources['help']['freelancer'] = dirname(__FILE__) . '/help/help.html';
-}
+\Dotclear\App::backend()->resources->set('help', 'freelancer', __DIR__ . '/help/help.html');

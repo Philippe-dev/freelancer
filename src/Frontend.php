@@ -15,7 +15,7 @@ declare(strict_types=1);
 namespace Dotclear\Theme\freelancer;
 
 use ArrayObject;
-use dcCore;
+use Dotclear\App;
 use Dotclear\Core\Process;
 use Dotclear\Helper\Html\Html;
 use Dotclear\Helper\Network\Http;
@@ -35,15 +35,15 @@ class Frontend extends Process
 
         My::l10n('main');
 
-        dcCore::app()->tpl->addValue('freelancerSimpleMenu', [self::class, 'freelancerSimpleMenu']);
-        dcCore::app()->tpl->addValue('freelancerUserImageSrc', [self::class, 'freelancerUserImageSrc']);
+        App::frontend()->tpl->addValue('freelancerSimpleMenu', [self::class, 'freelancerSimpleMenu']);
+        App::frontend()->tpl->addValue('freelancerUserImageSrc', [self::class, 'freelancerUserImageSrc']);
 
         return true;
     }
 
     public static function freelancerSimpleMenu(ArrayObject $attr): string
     {
-        if (!(bool) dcCore::app()->blog->settings->system->simpleMenu_active) {
+        if (!(bool) App::blog()->settings->system->simpleMenu_active) {
             return '';
         }
 
@@ -66,18 +66,18 @@ class Frontend extends Process
     {
         $ret = '';
 
-        if (!(bool) dcCore::app()->blog->settings->system->simpleMenu_active) {
+        if (!(bool) App::blog()->settings->system->simpleMenu_active) {
             return $ret;
         }
 
-        $menu = dcCore::app()->blog->settings->system->simpleMenu;
+        $menu = App::blog()->settings->system->simpleMenu;
         if (is_array($menu)) {
             // Current relative URL
             $url     = $_SERVER['REQUEST_URI'];
             $abs_url = Http::getHost() . $url;
 
             // Home recognition var
-            $home_url       = Html::stripHostURL(dcCore::app()->blog->url);
+            $home_url       = Html::stripHostURL(App::blog()->url);
             $home_directory = dirname($home_url);
             if ($home_directory != '/') {
                 $home_directory = $home_directory . '/';
@@ -135,7 +135,7 @@ class Frontend extends Process
                 ]);
 
                 # --BEHAVIOR-- publicSimpleMenuItem
-                dcCore::app()->callBehavior('publicSimpleMenuItem', $i, $item);
+                App::behavior()->callBehavior('publicSimpleMenuItem', $i, $item);
 
                 $ret .= '<li class="nav-item li' . ($i + 1) .
                     ($item['active'] ? ' active' : '') .
@@ -168,7 +168,7 @@ class Frontend extends Process
     {
         $freelancer_default_image_url = My::fileURL('/img/home.png');
 
-        $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
+        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {

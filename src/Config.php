@@ -14,7 +14,7 @@ declare(strict_types=1);
 
 namespace Dotclear\Theme\freelancer;
 
-use dcCore;
+use Dotclear\App;
 use Dotclear\Core\Process;
 use Dotclear\Core\Backend\Page;
 use Dotclear\Core\Backend\Notices;
@@ -32,11 +32,14 @@ class Config extends Process
 
         My::l10n('admin');
 
-        dcCore::app()->admin->standalone_config = (bool) dcCore::app()->themes->moduleInfo(dcCore::app()->blog->settings->system->theme, 'standalone_config');
+        App::backend()->standalone_config = (bool) App::themes()->moduleInfo(App::blog()->settings->system->theme, 'standalone_config');
 
-        dcCore::app()->admin->freelancer_default_image_url = My::fileURL('/img/home.png');
+        // Load contextual help
+        App::themes()->loadModuleL10Nresources(My::id(), App::lang()->getLang());
 
-        $style = dcCore::app()->blog->settings->themes->get(dcCore::app()->blog->settings->system->theme . '_style');
+        App::backend()->freelancer_default_image_url = My::fileURL('/img/home.png');
+
+        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {
@@ -44,11 +47,11 @@ class Config extends Process
         }
 
         if (!isset($style['freelancer_user_image']) || empty($style['freelancer_user_image'])) {
-            $style['freelancer_user_image'] = dcCore::app()->admin->freelancer_default_image_url;
+            $style['freelancer_user_image'] = App::backend()->freelancer_default_image_url;
         }
 
-        dcCore::app()->admin->style     = $style;
-        dcCore::app()->admin->theme_url = My::fileURL('');
+        App::backend()->style     = $style;
+        App::backend()->theme_url = My::fileURL('');
 
         return self::status();
     }
@@ -69,22 +72,22 @@ class Config extends Process
                 if (!empty($_POST['freelancer_user_image'])) {
                     $style['freelancer_user_image'] = $_POST['freelancer_user_image'];
                 } else {
-                    $style['freelancer_user_image'] = dcCore::app()->admin->freelancer_default_image_url;
+                    $style['freelancer_user_image'] = App::backend()->freelancer_default_image_url;
                 }
 
-                dcCore::app()->admin->style = $style;
+                App::backend()->style = $style;
 
-                dcCore::app()->blog->settings->themes->put(dcCore::app()->blog->settings->system->theme . '_style', serialize(dcCore::app()->admin->style));
+                App::blog()->settings->themes->put(App::blog()->settings->system->theme . '_style', serialize(App::backend()->style));
 
                 // Blog refresh
-                dcCore::app()->blog->triggerBlog();
+                App::blog()->triggerBlog();
 
                 // Template cache reset
-                dcCore::app()->emptyTemplatesCache();
+                App::cache()->emptyTemplatesCache();
 
-                Notices::success(__('Theme configuration upgraded.'), true, true);
+                Notices::message(__('Theme configuration upgraded.'), true, true);
             } catch (Exception $e) {
-                dcCore::app()->error->add($e->getMessage());
+                App::error()->add($e->getMessage());
             }
         }
 
@@ -100,11 +103,11 @@ class Config extends Process
             return;
         }
 
-        if (!dcCore::app()->admin->standalone_config) {
+        if (!App::backend()->standalone_config) {
             echo '</form>';
         }
 
-        echo '<form id="theme_config" action="' . dcCore::app()->adminurl->get('admin.blog.theme', ['conf' => '1']) .
+        echo '<form id="theme_config" action="' . App::backend()->url->get('admin.blog.theme', ['conf' => '1']) .
         '" method="post" enctype="multipart/form-data">';
 
         echo '<h4 class="pretty-title">' . __('Profile image') . '</h4>';
@@ -112,25 +115,25 @@ class Config extends Process
         echo '<div class="box theme">';
 
         echo '<p> ' .
-        '<img id="freelancer_user_image_src" alt="' . __('Thumbnail') . '" src="' . dcCore::app()->admin->style['freelancer_user_image'] . '" class="img-profile" />' .
+        '<img id="freelancer_user_image_src" alt="' . __('Thumbnail') . '" src="' . App::backend()->style['freelancer_user_image'] . '" class="img-profile" />' .
          '</p>';
 
         echo '<p class="freelancer-buttons"><button type="button" id="freelancer_user_image_selector">' . __('Change') . '</button>' .
         '<button class="delete" type="button" id="freelancer_user_image_reset">' . __('Reset') . '</button>' .
         '</p>' ;
 
-        echo '<p class="hidden-if-js">' . form::field('freelancer_user_image', 30, 255, dcCore::app()->admin->style['freelancer_user_image']) . '</p>';
+        echo '<p class="hidden-if-js">' . form::field('freelancer_user_image', 30, 255, App::backend()->style['freelancer_user_image']) . '</p>';
 
         echo '</div>';
 
-        echo '<p class="clear"><input type="submit" value="' . __('Save') . '" />' . dcCore::app()->formNonce() . '</p>';
-        echo form::hidden(['theme-url'], dcCore::app()->admin->theme_url);
+        echo '<p class="clear"><input type="submit" value="' . __('Save') . '" />' . App::nonce()->getFormNonce() . '</p>';
+        echo form::hidden(['theme-url'], App::backend()->theme_url);
         echo '</form>';
 
         Page::helpBlock('freelancer');
 
         // Legacy mode
-        if (!dcCore::app()->admin->standalone_config) {
+        if (!App::backend()->standalone_config) {
             echo '<form style="display:none">';
         }
     }
