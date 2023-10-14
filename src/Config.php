@@ -105,7 +105,7 @@ class Config extends Process
             echo '</form>';
         }
 
-        echo '<form id="theme_config" action="' . App::backend()->url->get('admin.blog.theme', ['conf' => '1']) .
+        echo '<form id="theme_config" action="' . App::backend()->url()->get('admin.blog.theme', ['conf' => '1']) .
         '" method="post" enctype="multipart/form-data">';
 
         echo '<h4 class="pretty-title">' . __('Profile image') . '</h4>';
