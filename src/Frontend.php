@@ -33,8 +33,8 @@ class Frontend extends Process
 
         My::l10n('main');
 
-        App::frontend()->tpl->addValue('freelancerSimpleMenu', [self::class, 'freelancerSimpleMenu']);
-        App::frontend()->tpl->addValue('freelancerUserImageSrc', [self::class, 'freelancerUserImageSrc']);
+        App::frontend()->template()->addValue('freelancerSimpleMenu', [self::class, 'freelancerSimpleMenu']);
+        App::frontend()->template()->addValue('freelancerUserImageSrc', [self::class, 'freelancerUserImageSrc']);
 
         return true;
     }
