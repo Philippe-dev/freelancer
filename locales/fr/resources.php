@@ -16,4 +16,4 @@ namespace Dotclear\Theme\freelancer;
 
 use Dotclear\App;
 
-App::backend()->resources->set('help', 'freelancer', __DIR__ . '/help/help.html');
+App::backend()->resources()->set('help', 'freelancer', __DIR__ . '/help/help.html');
