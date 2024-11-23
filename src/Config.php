@@ -113,7 +113,7 @@ class Config extends Process
         echo '<div class="box theme">';
 
         echo '<p> ' .
-        '<img id="freelancer_user_image_src" alt="' . __('Thumbnail') . '" src="' . App::backend()->style['freelancer_user_image'] . '" class="img-profile" />' .
+        '<img id="freelancer_user_image_src" alt="' . __('Thumbnail') . '" src="' . App::backend()->style['freelancer_user_image'] . '" class="img-profile">' .
          '</p>';
 
         echo '<p class="freelancer-buttons"><button type="button" id="freelancer_user_image_selector">' . __('Change') . '</button>' .
@@ -124,7 +124,7 @@ class Config extends Process
 
         echo '</div>';
 
-        echo '<p class="clear"><input type="submit" value="' . __('Save') . '" />' . App::nonce()->getFormNonce() . '</p>';
+        echo '<p class="clear"><input type="submit" value="' . __('Save') . '">' . App::nonce()->getFormNonce() . '</p>';
         echo form::hidden(['theme-url'], App::backend()->theme_url);
         echo '</form>';
 

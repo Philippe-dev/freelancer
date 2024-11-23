@@ -1,4 +1,5 @@
-$(function () {
+'use strict';
+dotclear.ready(() => {
     // user image
     $('#freelancer_user_image_selector').on('click', function (e) {
         window.open(
