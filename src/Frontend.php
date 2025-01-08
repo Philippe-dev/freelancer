@@ -34,6 +34,7 @@ class Frontend extends Process
         My::l10n('main');
 
         App::frontend()->template()->addValue('freelancerSimpleMenu', [self::class, 'freelancerSimpleMenu']);
+        App::frontend()->template()->addValue('freelancerUserColors', [self::class, 'freelancerUserColors']);
         App::frontend()->template()->addValue('freelancerUserImageSrc', [self::class, 'freelancerUserImageSrc']);
 
         return true;
@@ -155,6 +156,33 @@ class Frontend extends Process
         }
 
         return $ret;
+    }
+
+    public static function freelancerUserColors(ArrayObject $attr): string
+    {
+        return '<?php echo ' . self::class . '::freelancerUserColorsHelper(); ?>';
+    }
+
+    public static function freelancerUserColorsHelper()
+    {
+        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
+        $style = $style ? (unserialize($style) ?: []) : [];
+
+        if (!is_array($style)) {
+            $style = [];
+        }
+        if (!isset($style['main_color'])) {
+            $style['main_color'] = '#1abc9c';
+        }
+
+        $main_color = $style['main_color'];
+
+        if ($main_color != '#1abc9c') {
+            return
+            '<style type="text/css">' . "\n" .
+            ':root {--bs-primary: ' . $main_color . '}' . "\n" .
+            '</style>' . "\n";
+        }
     }
 
     public static function freelancerUserImageSrc($attr)

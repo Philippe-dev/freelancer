@@ -29,7 +29,7 @@ a:hover,
 a:focus,
 a:active,
 a.active {
-  color: #18BC9C;
+  color: var(--bs-primary);
   text-decoration: none
 }
 
@@ -70,7 +70,7 @@ hr.star-light {
 }
 
 hr.star-light:after {
-  background-color: #18BC9C;
+  background-color: var(--bs-primary);
   color: white;
 }
 
@@ -243,7 +243,7 @@ section h2 {
 }
 
 section.success {
-  background: #18BC9C;
+  background: var(--bs-primary);
   color: white;
 }
 
@@ -282,7 +282,7 @@ section.success {
     height: 100%;
     padding: 2em 0;
     color: #fff;
-    background: #18BC9C
+    background: var(--bs-primary)
   }
 
   .blog-section a {
@@ -806,7 +806,7 @@ footer h3 {
 .btn-outline:focus,
 .btn-outline:active,
 .btn-outline.active {
-  color: #18BC9C;
+  color: var(--bs-primary);
   background: white;
   border: solid 2px white;
 }
@@ -860,8 +860,8 @@ fieldset[disabled] .btn-primary.active {
 
 .btn-success {
   color: white;
-  background-color: #18BC9C;
-  border-color: #18BC9C;
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
   font-weight: 700;
 }
 
@@ -896,11 +896,11 @@ fieldset[disabled] .btn-success:active,
 .btn-success.disabled.active,
 .btn-success[disabled].active,
 fieldset[disabled] .btn-success.active {
-  background-color: #18BC9C;
-  border-color: #18BC9C;
+  background-color: var(--bs-primary);
+  border-color: var(--bs-primary);
 }
 
 .btn-success .badge {
-  color: #18BC9C;
+  color: var(--bs-primary);
   background-color: white;
 }

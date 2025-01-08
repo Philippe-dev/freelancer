@@ -44,6 +44,10 @@ class Config extends Process
             $style = [];
         }
 
+        if (!isset($style['main_color'])) {
+            $style['main_color'] = '#1abc9c';
+        }
+
         if (!isset($style['freelancer_user_image']) || empty($style['freelancer_user_image'])) {
             $style['freelancer_user_image'] = App::backend()->freelancer_default_image_url;
         }
@@ -72,6 +76,8 @@ class Config extends Process
                 } else {
                     $style['freelancer_user_image'] = App::backend()->freelancer_default_image_url;
                 }
+
+                $style['main_color'] = $_POST['main_color'];
 
                 App::backend()->style = $style;
 
@@ -108,6 +114,8 @@ class Config extends Process
         echo '<form id="theme_config" action="' . App::backend()->url()->get('admin.blog.theme', ['conf' => '1']) .
         '" method="post" enctype="multipart/form-data">';
 
+        echo '<div class="fieldset">';
+
         echo '<h4 class="pretty-title">' . __('Profile image') . '</h4>';
 
         echo '<div class="box theme">';
@@ -123,6 +131,16 @@ class Config extends Process
         echo '<p class="hidden-if-js">' . form::field('freelancer_user_image', 30, 255, App::backend()->style['freelancer_user_image']) . '</p>';
 
         echo '</div>';
+
+        echo '</div>'; // Close fieldset
+
+        echo '<div class="fieldset">';
+
+        echo '<h4 class="pretty-title">' . __('Colors') . '</h4>';
+        echo '<p class="field maximal"><label for="main_color">' . __('Main color:') . '</label> ' .
+            form::color('main_color', 30, 255, App::backend()->style['main_color']) . '</p>' ;
+
+        echo '</div>'; // Close fieldset
 
         echo '<p class="clear"><input type="submit" value="' . __('Save') . '">' . App::nonce()->getFormNonce() . '</p>';
         echo form::hidden(['theme-url'], App::backend()->theme_url);

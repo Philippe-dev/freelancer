@@ -16,3 +16,9 @@ msgstr "La configuration du thème a été mise à jour."
 msgid "Profile image"
 msgstr "Image de profil"
 
+msgid "Colors"
+msgstr "Couleurs"
+
+msgid "Main color:"
+msgstr "Couleur principale :"
+
