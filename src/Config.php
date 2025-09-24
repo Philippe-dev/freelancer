@@ -14,8 +14,6 @@ namespace Dotclear\Theme\freelancer;
 
 use Dotclear\App;
 use Dotclear\Helper\Process\TraitProcess;
-use Dotclear\Core\Backend\Page;
-use Dotclear\Core\Backend\Notices;
 use Exception;
 use form;
 
@@ -91,7 +89,7 @@ class Config
                 // Template cache reset
                 App::cache()->emptyTemplatesCache();
 
-                Notices::message(__('Theme configuration upgraded.'), true, true);
+                App::backend()->notices()->message(__('Theme configuration upgraded.'), true, true);
             } catch (Exception $e) {
                 App::error()->add($e->getMessage());
             }
@@ -148,7 +146,7 @@ class Config
         echo form::hidden(['theme-url'], App::backend()->theme_url);
         echo '</form>';
 
-        Page::helpBlock('freelancer');
+        App::backend()->page()->helpBlock('freelancer');
 
         // Legacy mode
         if (!App::backend()->standalone_config) {
