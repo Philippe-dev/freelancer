@@ -12,9 +12,9 @@ $this->registerModule(
     'Freelancer',
     'A Bootstrap 5 theme for Dotclear',
     'Philippe aka amalgame and contributors',
-    '4.9',
+    '4.10',
     [
-        'date'        => '2025-09-24T00:00:08+0100',
+        'date'        => '2025-11-12T00:00:08+0100',
         'requires'    => [['core', '2.36']],
         'standalone_config' => true,
         'type'              => 'theme',
