@@ -1,12 +1,16 @@
 # Freelancer theme for Dotclear
 
-![Screenshot](screenshot.jpg)
+## Crédits
 
-A theme based on Start Bootstrap Freelancer template (see below)
+A theme based on Start Bootstrap Freelancer template
 
-# [Start Bootstrap](http://startbootstrap.com/) - [Freelancer](http://startbootstrap.com/template-overviews/freelancer/)
+ [Start Bootstrap](http://startbootstrap.com/) 
+
+## Menu
 
 Le thème utilise le plugin Simple Menu pour la navigation en haut de page
+
+## Configurateur
 
 Un configurateur permet de choisir l'image de profil
 
