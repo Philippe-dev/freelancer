@@ -16,7 +16,10 @@ Le thème utilise le plugin Simple Menu pour la navigation en haut de page
 
 ## Configurateur
 
-Un configurateur permet de choisir l'image de profil
+Le configurateur permet de choisir :
+
+- la couleur principale du blog : en-tête de page, liens et boutons
+- l'image de profil, de préférence au format carré, taille moyenne
 
 ## Copyright and License
 
