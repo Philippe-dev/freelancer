@@ -14,13 +14,25 @@ namespace Dotclear\Theme\freelancer;
 
 use Dotclear\App;
 use Dotclear\Helper\Process\TraitProcess;
+use Dotclear\Helper\Html\Form\Button;
+use Dotclear\Helper\Html\Form\Color;
+use Dotclear\Helper\Html\Form\Fieldset;
+use Dotclear\Helper\Html\Form\Form;
+use Dotclear\Helper\Html\Form\Hidden;
+use Dotclear\Helper\Html\Form\Img;
+use Dotclear\Helper\Html\Form\Input;
+use Dotclear\Helper\Html\Form\Label;
+use Dotclear\Helper\Html\Form\Legend;
+use Dotclear\Helper\Html\Form\Para;
+use Dotclear\Helper\Html\Form\Submit;
+use Dotclear\Helper\Html\Form\Text;
+use Dotclear\Helper\Html\Html;
 use Exception;
-use form;
 
 class Config
 {
     use TraitProcess;
-    
+
     public static function init(): bool
     {
         // limit to backend permissions
@@ -35,7 +47,7 @@ class Config
         // Load contextual help
         App::themes()->loadModuleL10Nresources(My::id(), App::lang()->getLang());
 
-        App::backend()->freelancer_default_image_url = My::fileURL('/img/home.png');
+        App::backend()->default_image_url = My::fileURL('/img/home.png');
 
         $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
@@ -48,8 +60,8 @@ class Config
             $style['main_color'] = '#1abc9c';
         }
 
-        if (!isset($style['freelancer_user_image']) || empty($style['freelancer_user_image'])) {
-            $style['freelancer_user_image'] = App::backend()->freelancer_default_image_url;
+        if (!isset($style['user_image']) || empty($style['user_image'])) {
+            $style['user_image'] = App::backend()->default_image_url;
         }
 
         App::backend()->style     = $style;
@@ -71,10 +83,10 @@ class Config
             try {
                 // HTML
                 $style = [];
-                if (!empty($_POST['freelancer_user_image'])) {
-                    $style['freelancer_user_image'] = $_POST['freelancer_user_image'];
+                if (!empty($_POST['user_image'])) {
+                    $style['user_image'] = $_POST['user_image'];
                 } else {
-                    $style['freelancer_user_image'] = App::backend()->freelancer_default_image_url;
+                    $style['user_image'] = App::backend()->default_image_url;
                 }
 
                 $style['main_color'] = $_POST['main_color'];
@@ -89,7 +101,7 @@ class Config
                 // Template cache reset
                 App::cache()->emptyTemplatesCache();
 
-                App::backend()->notices()->message(__('Theme configuration upgraded.'), true, true);
+                App::backend()->notices()->addSuccessNotice(__('Theme configuration upgraded.'));
             } catch (Exception $e) {
                 App::error()->add($e->getMessage());
             }
@@ -107,50 +119,75 @@ class Config
             return;
         }
 
-        if (!App::backend()->standalone_config) {
-            echo '</form>';
-        }
+        echo
+        (new Form('theme_presentation'))
+        ->action(App::backend()->url()->get('admin.blog.theme', ['conf' => '1', 'conf_tab' => 'presentation']) . '#presentation')
+        ->method('post')
+        ->fields([
+            (new Fieldset())
+                ->class('fieldset')
+                ->legend((new Legend(__('Profile image'))))
+                ->fields([
+                    (new Para())->items([
+                        (new Img('user_image_src'))
+                            ->id('user_image_src')
+                            ->class('img-profile')
+                            ->src(App::backend()->style['user_image'])
+                            ->alt(__('Image URL:'))
+                            ->title('')
+                            ->width(240)
+                            ->height(160),
+                    ]),
+                    (new Para())->items([
+                        (new Button('user_image_selector', __('Change')))
+                            ->type('button')
+                            ->id('user_image_selector'),
+                        (new Text('span', ' ')),
+                        (new Button('user_image_reset', __('Reset')))
+                            ->class('delete')
+                            ->type('button')
+                            ->id('user_image_reset'),
+                    ]),
+                    (new Hidden('user_image'))
+                    ->value(App::backend()->style['user_image']),
+                ]),
 
-        echo '<form id="theme_config" action="' . App::backend()->url()->get('admin.blog.theme', ['conf' => '1']) .
-        '" method="post" enctype="multipart/form-data">';
+            (new Fieldset())->class('fieldset')
+                ->legend((new Legend(__('Colors'))))
+                ->fields([
+                    (new Para())->class('classic')
+                    ->items([
+                        (new Label(__('Main color:'), Label::INSIDE_LABEL_BEFORE))->for('main_color'),
+                        (new Color('main_color'))
+                        ->size(30)
+                        ->maxlength(255)
+                        ->value(App::backend()->style['main_color']),
+                    ]),
+                ]),
+            (new Para())->items([
+                (new Input('base_url'))
+                    ->type('hidden')
+                    ->value(App::blog()->url()),
+                (new Input('theme-url'))
+                    ->type('hidden')
+                    ->value(My::fileURL('')),
+                (new Input('change-button-id'))
+                    ->type('hidden')
+                    ->value(''),
+                (new Input('conf_tab'))
+                    ->id('conf_tab_presentation')
+                    ->type('hidden')
+                    ->value('presentation'),
+            ]),
+            (new Para())->items([
+                (new Submit(['presentation'], __('Save presentation'))),
+                App::nonce()->formNonce(),
 
-        echo '<div class="fieldset">';
+            ]),
+        ])
 
-        echo '<h4 class="pretty-title">' . __('Profile image') . '</h4>';
-
-        echo '<div class="box theme">';
-
-        echo '<p> ' .
-        '<img id="freelancer_user_image_src" alt="' . __('Thumbnail') . '" src="' . App::backend()->style['freelancer_user_image'] . '" class="img-profile">' .
-         '</p>';
-
-        echo '<p class="freelancer-buttons"><button type="button" id="freelancer_user_image_selector">' . __('Change') . '</button>' .
-        '<button class="delete" type="button" id="freelancer_user_image_reset">' . __('Reset') . '</button>' .
-        '</p>' ;
-
-        echo '<p class="hidden-if-js">' . form::field('freelancer_user_image', 30, 255, App::backend()->style['freelancer_user_image']) . '</p>';
-
-        echo '</div>';
-
-        echo '</div>'; // Close fieldset
-
-        echo '<div class="fieldset">';
-
-        echo '<h4 class="pretty-title">' . __('Colors') . '</h4>';
-        echo '<p class="field maximal"><label for="main_color">' . __('Main color:') . '</label> ' .
-            form::color('main_color', 30, 255, App::backend()->style['main_color']) . '</p>' ;
-
-        echo '</div>'; // Close fieldset
-
-        echo '<p class="clear"><input type="submit" value="' . __('Save') . '">' . App::nonce()->getFormNonce() . '</p>';
-        echo form::hidden(['theme-url'], App::backend()->theme_url);
-        echo '</form>';
+        ->render();
 
         App::backend()->page()->helpBlock('freelancer');
-
-        // Legacy mode
-        if (!App::backend()->standalone_config) {
-            echo '<form style="display:none">';
-        }
     }
 }

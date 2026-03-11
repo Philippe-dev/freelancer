@@ -202,10 +202,10 @@ class Frontend
         if (!is_array($style)) {
             $style = [];
         }
-        if (!isset($style['freelancer_user_image']) || empty($style['freelancer_user_image'])) {
-            $style['freelancer_user_image'] = $freelancer_default_image_url;
+        if (!isset($style['user_image']) || empty($style['user_image'])) {
+            $style['user_image'] = $freelancer_default_image_url;
         }
 
-        return $style['freelancer_user_image'];
+        return $style['user_image'];
     }
 }
