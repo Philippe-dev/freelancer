@@ -9,10 +9,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="author" content="{{tpl:BlogEditor encode_html=" 1"}}">
 
-	<title>{{tpl:lang Links}}
-        <tpl:BlogrollPageIfTitle> - {{tpl:BlogrollPageTitle}}</tpl:BlogrollPageIfTitle> -
-        {{tpl:BlogName encode_html="1"}}
-    </title>
+	<title>{{tpl:BlogrollPageTitle}} - {{tpl:BlogName encode_html="1"}}</title>
+	<meta name="description" content="{{tpl:ContactMeFormCaption}}">
 	<link rel="contents" title="{{tpl:lang Archives}}" href="{{tpl:BlogArchiveURL}}">
 
 	{{tpl:include src="_head.html"}}
@@ -28,14 +26,15 @@
 			<!-- Masthead Avatar Image-->
 			<img class="masthead-avatar mb-5 rounded-circle" src="{{tpl:freelancerUserImageSrc}}" alt="">
 			<!-- Masthead Heading-->
-			<h1 class="masthead-heading text-uppercase mb-0">{{tpl:lang Links}}</h1>
+			<h1 class="masthead-heading text-uppercase mb-0">{{tpl:BlogrollPageTitle encode_html="1"}}</h1>
 			<!-- Icon Divider-->
 			<div class="divider-custom divider-light">
 				<div class="divider-custom-line"></div>
 				<div class="divider-custom-icon"><i class="fas fa-star"></i></div>
 				<div class="divider-custom-line"></div>
 			</div>
-			
+			<!-- Masthead Subheading-->
+			<div class="masthead-subheading font-weight-light mb-0">{{tpl:BlogrollPageHeader}}</div>
 		</div>
 	</header>
 
@@ -44,19 +43,21 @@
 		<div class="row gx-4 gx-lg-5 justify-content-center">
 			<div class="col-lg-10">
 				<h2 class="sr-only sr-only-focusable">{{tpl:lang Entry}}</h2>
-				<tpl:BlogrollPage>
-                    <tpl:BlogrollPageIfCategoryTitle>
-                        <h3>{{tpl:BlogrollPageCategoryTitle}}</h3>
-                    </tpl:BlogrollPageIfCategoryTitle>
-                    <dl>
-                        <tpl:BlogrollPageLinks>
-                            <dt>{{tpl:BlogrollPageLink}}</dt>
-                            <tpl:BlogrollPageIfLinkDesc>
-                                <dd>{{tpl:BlogrollPageLinkDesc}}</dd>
-                            </tpl:BlogrollPageIfLinkDesc>
-                        </tpl:BlogrollPageLinks>
-                    </dl>
-                </tpl:BlogrollPage>
+				<article class="post lead">
+					<tpl:BlogrollPage>
+						<tpl:BlogrollPageIfCategoryTitle>
+							<h3>{{tpl:BlogrollPageCategoryTitle}}</h3>
+						</tpl:BlogrollPageIfCategoryTitle>
+						<dl>
+							<tpl:BlogrollPageLinks>
+								<dt>{{tpl:BlogrollPageLink}}</dt>
+								<tpl:BlogrollPageIfLinkDesc>
+									<dd>{{tpl:BlogrollPageLinkDesc}}</dd>
+								</tpl:BlogrollPageIfLinkDesc>
+							</tpl:BlogrollPageLinks>
+						</dl>
+					</tpl:BlogrollPage>
+				</article>
 				<p><a href="#page-top" class="btn btn-circle page-scroll up js-scroll-trigger"><i
 							class="fa fa-angle-double-up animated"></i></a></p>
 

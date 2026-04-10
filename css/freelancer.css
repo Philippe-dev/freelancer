@@ -370,6 +370,13 @@ section.success {
   }
 }
 
+figcaption {
+  font-style: italic;
+  font-size: .9em;
+  margin: .5em 1em;
+  text-align: center;
+}
+
 img.smiley {
   border: none;
   padding: 0;
@@ -758,6 +765,9 @@ img.smiley {
 #blogextra>div,
 #blogcustom>div {
   margin-bottom: 3em
+}
+#search.widget {
+  margin-bottom: 3em;
 }
 
 @media(min-width:767px) {
