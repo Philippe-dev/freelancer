@@ -8,17 +8,19 @@
  * @author Philippe aka amalgame and contributors
  * @copyright GPL-2.0
  */
-$this->registerModule(
-    'Freelancer',
-    'A Bootstrap 5 theme for Dotclear',
-    'Philippe aka amalgame and contributors',
-    '5.1',
-    [
-        'date'              => '2026-04-11T00:00:08+0100',
-        'requires'          => [['core', '2.36']],
-        'standalone_config' => true,
-        'type'              => 'theme',
-        'tplset'            => 'mustek',
-        'overload'          => true,
-    ]
-);
+if (isset($this) && is_object($this) && method_exists($this, 'registerModule') && isset($this->id) && is_string($this->id)) {
+    $this->registerModule(
+        'Freelancer',
+        'A Bootstrap 5 theme for Dotclear',
+        'Philippe aka amalgame and contributors',
+        '5.2',
+        [
+            'date'              => '2026-10-30T00:00:08+0100',
+            'requires'          => [['core', '2.36']],
+            'standalone_config' => true,
+            'type'              => 'theme',
+            'tplset'            => 'mustek',
+            'overload'          => true,
+        ]
+    );
+}
