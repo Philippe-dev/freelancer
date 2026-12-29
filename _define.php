@@ -13,9 +13,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Freelancer',
         'A Bootstrap 5 theme for Dotclear',
         'Philippe aka amalgame and contributors',
-        '5.3',
+        '5.4',
         [
-            'date'              => '2026-11-11T00:00:08+0100',
+            'date'              => '2026-12-29T00:00:08+0100',
             'requires'          => [['core', '2.40']],
             'standalone_config' => true,
             'type'              => 'theme',

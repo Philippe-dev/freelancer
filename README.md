@@ -1,6 +1,6 @@
 # Freelancer theme for Dotclear
 
-![Release 5.3](https://img.shields.io/badge/Release-5.3-b7d7ee)
+![Release 5.4](https://img.shields.io/badge/Release-5.4-b7d7ee)
 ![Apache 2.0 license](https://img.shields.io/badge/License-MIT-a5cc52)
 ![Dotclear 2.40](https://img.shields.io/badge/Dotclear-2.40-137bbb)
 

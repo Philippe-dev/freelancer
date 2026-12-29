@@ -1,4 +1,5 @@
 <?php
+
 /**
  * @brief Freelancer, a theme for Dotclear 2
  *
@@ -21,7 +22,7 @@ use Dotclear\Helper\Network\Http;
 class Frontend
 {
     use TraitProcess;
-    
+
     public static function init(): bool
     {
         return self::status(My::checkContext(My::FRONTEND));
@@ -44,7 +45,7 @@ class Frontend
 
     public static function freelancerSimpleMenu(ArrayObject $attr): string
     {
-        if (!(bool) App::blog()->settings->system->simpleMenu_active) {
+        if (!(bool) App::blog()->settings()->get('system')->get('simpleMenu_active')) {
             return '';
         }
 
@@ -67,11 +68,11 @@ class Frontend
     {
         $ret = '';
 
-        if (!(bool) App::blog()->settings->system->simpleMenu_active) {
-            return $ret;
+        if (!(bool) App::blog()->settings()->get('system')->get('simpleMenu_active')) {
+            return '';
         }
 
-        $menu = App::blog()->settings->system->simpleMenu;
+        $menu = App::blog()->settings()->get('system')->get('simpleMenu');
         if (is_array($menu)) {
             // Current relative URL
             $url     = $_SERVER['REQUEST_URI'];
@@ -167,7 +168,7 @@ class Frontend
 
     public static function freelancerUserColorsHelper()
     {
-        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
+        $style = App::blog()->settings()->get('themes')->get(My::id() . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {
@@ -194,18 +195,27 @@ class Frontend
 
     public static function freelancerUserImageSrcHelper()
     {
-        $freelancer_default_image_url = My::fileURL('/img/home.png');
+        $freelancer_default_image_url = App::blog()->getQmarkURL() . 'tf=/img/home.png';
 
-        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
+        $theme = App::blog()->settings()->get('system')->getStr('theme', false);
+        $style = App::blog()->settings()->get('themes')->get($theme . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {
             $style = [];
         }
-        if (!isset($style['user_image']) || empty($style['user_image'])) {
-            $style['user_image'] = $freelancer_default_image_url;
+
+        if (is_array($style) && isset($style['user_image']) && is_string($style['user_image']) && $style['user_image'] !== '') {
+            $scheme = is_string($scheme = parse_url($style['user_image'], PHP_URL_SCHEME)) ? $scheme : '';
+            if ($scheme !== '') {
+                $img_url = $style['user_image'];
+            } else {
+                $img_url = $freelancer_default_image_url;
+            }
+        } else {
+            $img_url = $freelancer_default_image_url;
         }
 
-        return $style['user_image'];
+        return $img_url;
     }
 }

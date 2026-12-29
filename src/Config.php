@@ -42,14 +42,14 @@ class Config
 
         My::l10n('admin');
 
-        App::backend()->standalone_config = (bool) App::themes()->moduleInfo(App::blog()->settings->system->theme, 'standalone_config');
+        App::backend()->standalone_config = (bool) App::themes()->moduleInfo(App::blog()->settings()->get('system')->get('theme'), 'standalone_config');
 
         // Load contextual help
         App::themes()->loadModuleL10Nresources(My::id(), App::lang()->getLang());
 
         App::backend()->default_image_url = My::fileURL('/img/home.png');
 
-        $style = App::blog()->settings->themes->get(App::blog()->settings->system->theme . '_style');
+        $style = App::blog()->settings()->get('themes')->get(My::id() . '_style');
         $style = $style ? (unserialize($style) ?: []) : [];
 
         if (!is_array($style)) {
@@ -93,7 +93,7 @@ class Config
 
                 App::backend()->style = $style;
 
-                App::blog()->settings->themes->put(App::blog()->settings->system->theme . '_style', serialize(App::backend()->style));
+                App::blog()->settings()->get('themes')->put(My::id() . '_style', serialize(App::backend()->style));
 
                 // Blog refresh
                 App::blog()->triggerBlog();
